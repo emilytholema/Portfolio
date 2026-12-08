@@ -28,6 +28,31 @@ a:hover {
     text-decoration: underline;
 }
 
+/* ----- SCHALTER: PROJEKTSEITE -----
+   Solange dieser Block aktiv ist, sind alle Verweise auf die Projektseite ausgeblendet.
+   Betroffen sind alle Elemente mit dem Attribut data-projekte-verweis (zurzeit der Button
+   "Meine Projekte" und der Kasten "Meine Projekte" im Lebenslauf). display: none entfernt
+   sie auch aus der Tab-Reihenfolge und für Screenreader.
+   Wieder einblenden: diesen ganzen Block löschen oder auskommentieren. */
+[data-projekte-verweis] {
+    display: none !important;
+}
+
+/* ohne den Projekte-Kasten nutzt der Kontakt-Kasten die volle Breite */
+.cv-closing:has(> [data-projekte-verweis]) {
+    grid-template-columns: 1fr;
+}
+
+/* auf breiten Bildschirmen stehen die Kontaktangaben dann nebeneinander, damit keine leere Fläche entsteht */
+@media (min-width: 701px) {
+    .cv-closing:has(> [data-projekte-verweis]) .contact-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px 48px;
+    }
+}
+/* ----- ENDE SCHALTER: PROJEKTSEITE ----- */
+
 /* ----- GEMEINSAME ELEMENTE ----- */
 .card {
     background-color: #F3E3E6;
@@ -415,8 +440,8 @@ footer {
     position: absolute;
     width: 28%;
     /* hängt rechts an der Wand, hinter Bildschirm und Lampe (Schreibtisch liegt auf z-index 2) */
-    right: 2.5%;
-    top: 15%;
+    right: 0.5%;
+    top: 5%;
     aspect-ratio: 1214 / 911;
     z-index: 1;
 }
@@ -924,9 +949,10 @@ footer {
 }
 
 /* ----- LEBENSLAUF-SEITE ----- */
-/* Farben gelten auch für die persönliche Seite */
+/* Farben gelten auch für die persönliche Seite und die Hochschulseite */
 .lebenslauf-page,
-.personal-page {
+.personal-page,
+.uni-page {
     --cv-bg: #F4E4E8;
     --cv-card: #FFFAFB;
     --cv-tint: #F8ECEF;
@@ -947,7 +973,8 @@ footer {
 }
 
 .lebenslauf-page h2,
-.personal-page h2 {
+.personal-page h2,
+.uni-page h2 {
     margin-bottom: 20px;
     font-size: 1.6rem;
     line-height: 1.25;
@@ -955,7 +982,8 @@ footer {
 
 /* kleiner rosa Strich unter den Abschnittsüberschriften */
 .lebenslauf-page h2::after,
-.personal-page h2::after {
+.personal-page h2::after,
+.uni-page h2::after {
     content: "";
     display: block;
     width: 40px;
@@ -1017,7 +1045,9 @@ footer {
 .lebenslauf-page a:focus-visible,
 .lebenslauf-page summary:focus-visible,
 .personal-page a:focus-visible,
-.personal-page audio:focus-visible {
+.personal-page audio:focus-visible,
+.uni-page a:focus-visible,
+.uni-page button:focus-visible {
     outline: 3px solid var(--cv-mauve-dark);
     outline-offset: 3px;
     border-radius: 6px;
@@ -1047,7 +1077,8 @@ footer {
 }
 
 .lebenslauf-page .btn:focus-visible,
-.personal-page .btn:focus-visible {
+.personal-page .btn:focus-visible,
+.uni-page .btn:focus-visible {
     border-radius: 999px;
 }
 
@@ -1654,75 +1685,689 @@ footer {
 
 
 /* ----- UNI-SEITE ----- */
-.header-uni {
-    width: min(1100px, 90%);
-    margin: 80px auto 60px;
+/* Farben, Überschriften, Buttons, Container (.cv), Kopfbereich (.cv-hero) und der
+   Links-Kasten (.cv-projects) kommen von der Lebenslaufseite. Hier steht nur, was die
+   Hochschulseite anders macht. */
+
+/* Beim Springen per Tastatur oder Link nichts unter der Navigation verstecken */
+:root:has(.uni-page) {
+    scroll-padding-top: 104px;
+}
+
+.uni-page .cv {
+    gap: 64px;
+}
+
+.uni-page h2 {
+    margin-bottom: 28px;
+    font-size: clamp(1.6rem, 1vw + 1.2rem, 2rem);
+}
+
+/* 1. Kopfbereich: eingeklebtes Hochschulfoto */
+.uni-hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.uni-hero__photo {
+    justify-self: center;
+    width: min(100%, 460px);
+    transform: rotate(2deg);
+}
+
+.uni-hero__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 14px 22px rgba(125, 90, 107, 0.18));
+}
+
+/* 2. Studiengänge: zwei gleich aufgebaute Karten */
+.program-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.program {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 30px 30px;
+    border: 1px solid var(--cv-border);
+    border-radius: 25px;
+    background-color: var(--cv-card);
+    box-shadow: 0 12px 32px rgba(125, 90, 107, 0.10);
+}
+
+.program__status {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    color: var(--cv-mauve-dark);
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.program__status--current {
+    background-color: rgba(216, 143, 167, 0.28);
+}
+
+/* geplant: nur gestrichelt umrandet, weil der Wechsel noch bevorsteht */
+.program__status--planned {
+    border: 2px dashed rgba(125, 90, 107, 0.45);
+    padding: 2px 12px;
+}
+
+.program__dot {
+    width: 10px;
+    height: 10px;
+    box-sizing: border-box;
+    border-radius: 50%;
+}
+
+.program__status--current .program__dot {
+    background-color: var(--cv-mauve);
+    box-shadow: 0 0 0 3px rgba(125, 90, 107, 0.2);
+}
+
+.program__status--planned .program__dot {
+    border: 2px solid var(--cv-mauve);
+}
+
+.program h3 {
+    margin: 0;
+    font-size: clamp(1.3rem, 0.6vw + 1.1rem, 1.55rem);
+    line-height: 1.25;
+}
+
+.program__degree {
+    margin-top: 2px;
+    color: var(--cv-mauve);
+    font-weight: bold;
+}
+
+.program__meta {
     display: flex;
     align-items: center;
-    gap: 60px;
+    gap: 8px;
+    margin-top: 10px;
+    color: var(--cv-muted);
+    font-size: 0.95rem;
 }
 
-.header-uni img {
-    width: 350px;
-    max-width: 100%;
-    border-radius: 10px;
-}
-
-.header-uni h1 {
-    margin: 0;
-}
-
-.uni-description {
-    width: min(1100px, 90%);
-    margin: 0 auto 80px;
-    font-size: 1.1rem;
-}
-
-.module {
-    width: min(1100px, 90%);
-    margin: 100px auto 80px;
-    display: flex;
-    gap: 40px;
-    align-items: flex-start;
-}
-
-.module div,
-.module p {
-    flex: 1;
-}
-
-.module h2 {
-    width: 100%;
-    margin-bottom: 20px;
-}
-
-.module img {
-    flex: 1.5;
-    width: 100%;
-    max-width: 600px;
-    border-radius: 10px;
-    transition: transform 0.3s ease;
-}
-
-.module img:hover {
-    transform: scale(1.1);
-}
-
-.uni-photoGallery {
-    width: min(1100px, 90%);
-    margin: 150px auto 80px;
-    display: flex;
-    gap: 20px;
-    overflow-x: auto;
-    padding-bottom: 10px;
-}
-
-.uni-photoGallery img {
+.program__meta-icon {
     flex: 0 0 auto;
-    width: 300px;
-    height: 200px;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--cv-mauve);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.program__text {
+    margin-top: 16px;
+    font-size: 1.02rem;
+    line-height: 1.7;
+}
+
+/* Modulplan: steht in beiden Karten unten auf gleicher Höhe, Bild immer vollständig */
+.module-plan {
+    margin: 24px 0 0;
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.module-plan__trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    border-radius: 18px;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: zoom-in;
+}
+
+/* gleiches Seitenverhältnis für beide Rahmen, das Bild wird darin nur eingepasst */
+.module-plan__frame {
+    display: block;
+    aspect-ratio: 3 / 2;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid var(--cv-border);
+    border-radius: 18px;
+    background-color: #F2F2F2;
+    box-shadow: 0 6px 18px rgba(125, 90, 107, 0.08);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.module-plan__frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.module-plan__hint {
+    display: flex;
+    width: fit-content;
+    margin: 12px auto 0;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px 6px 10px;
+    border-radius: 999px;
+    background-color: var(--cv-mauve-dark);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: bold;
+    line-height: 1.3;
+    box-shadow: 0 6px 14px rgba(94, 67, 82, 0.3);
+}
+
+.module-plan__hint svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.module-plan__trigger:hover .module-plan__frame {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(125, 90, 107, 0.16);
+}
+
+.uni-page .module-plan__trigger:focus-visible {
+    border-radius: 18px;
+    outline-offset: 4px;
+}
+
+.module-plan figcaption {
+    margin-top: 10px;
+    color: var(--cv-muted);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* 3. Warum Mediendesign-Informatik? */
+.motivation {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+    padding: 36px 40px;
+    border: 1px solid rgba(125, 90, 107, 0.18);
+    border-radius: 25px;
+    background: linear-gradient(135deg, #F7DDE6, #EDCCD9);
+    box-shadow: 0 12px 32px rgba(125, 90, 107, 0.12);
+}
+
+.motivation__text {
+    max-width: 64ch;
+}
+
+.motivation__text p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.motivation__text p + p {
+    margin-top: 12px;
+}
+
+/* zwei überlappende Kreise: Informatik und Gestaltung */
+.motivation__art {
+    position: relative;
+    justify-self: center;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 13 / 9;
+}
+
+.motivation__circle {
+    position: absolute;
+    top: 0;
+    display: grid;
+    width: 58%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: var(--cv-mauve-dark);
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.motivation__circle--tech {
+    left: 0;
+    place-items: center start;
+    padding-left: 10%;
+    box-sizing: border-box;
+    background-color: rgba(255, 250, 251, 0.75);
+    border: 2px solid rgba(125, 90, 107, 0.35);
+}
+
+.motivation__circle--design {
+    right: 0;
+    place-items: center end;
+    padding-right: 10%;
+    box-sizing: border-box;
+    background-color: rgba(216, 143, 167, 0.35);
+    border: 2px dashed rgba(125, 90, 107, 0.45);
+}
+
+/* 4. Einblicke in mein Studium */
+.insight-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.insight-card {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    column-gap: 18px;
+    align-content: start;
+    padding: 24px 26px 26px;
+    border: 1px solid var(--cv-border);
+    border-radius: 22px;
+    background-color: var(--cv-card);
+    box-shadow: 0 8px 24px rgba(125, 90, 107, 0.08);
+}
+
+.insight-card__icon {
+    grid-row: span 3;
+    display: block;
+    width: 28px;
+    height: 28px;
+    padding: 12px;
+    border-radius: 16px;
+    background-color: var(--cv-tint);
+    fill: none;
+    stroke: var(--cv-mauve);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.insight-card__label {
+    color: var(--cv-mauve);
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.insight-card h3 {
+    margin: 2px 0 8px;
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
+.insight-card p:not(.insight-card__label) {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* 5. Campus-Galerie: gleich große Fotos, die letzte Reihe wird mittig ausgerichtet */
+.campus-gallery {
+    --gallery-columns: 5;
+    --gallery-gap: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gallery-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.campus-gallery li {
+    flex: 0 0 calc((100% - (var(--gallery-columns) - 1) * var(--gallery-gap)) / var(--gallery-columns));
+    padding: 8px;
+    box-sizing: border-box;
+    border-radius: 18px;
+    background-color: var(--cv-card);
+    box-shadow: 0 8px 20px rgba(125, 90, 107, 0.12);
+}
+
+.campus-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
+    border-radius: 12px;
+}
+
+/* 6. Weiterführende Links */
+.uni-links__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+}
+
+.uni-links .btn {
+    position: relative;
+    z-index: 1;
+}
+
+.cv .uni-links .uni-links__external {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: white;
+    font-weight: bold;
+}
+
+.cv .uni-links .uni-links__external:hover {
+    color: #FCE9F0;
+}
+
+.uni-page .uni-links a:focus-visible {
+    outline-color: white;
+}
+
+/* Lightbox (natives <dialog>: Fokus bleibt im Dialog, Esc schließt) */
+:root:has(.lightbox[open]) {
+    overflow: hidden;
+}
+
+.lightbox {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 16px;
+    box-sizing: border-box;
+    border: none;
+    background: transparent;
+    color: white;
+}
+
+.lightbox[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: lightbox-in 0.2s ease;
+}
+
+.lightbox::backdrop {
+    background-color: rgba(40, 28, 34, 0.86);
+}
+
+@keyframes lightbox-in {
+    from {
+        opacity: 0;
+    }
+}
+
+.lightbox__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    width: min(1400px, 100%);
+    margin: 0 auto;
+}
+
+.lightbox__title {
+    font-size: 1.05rem;
+    font-weight: bold;
+}
+
+.lightbox__tools {
+    display: flex;
+    gap: 8px;
+}
+
+.lightbox__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-color: white;
+    color: var(--cv-mauve-dark);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.lightbox__button:hover {
+    background-color: var(--cv-tint);
+}
+
+.lightbox__button svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+.lightbox__button[aria-pressed="true"] .lightbox__zoom-plus {
+    display: none;
+}
+
+.uni-page .lightbox__button:focus-visible,
+.uni-page .lightbox__stage:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+    border-radius: 999px;
+}
+
+.uni-page .lightbox__stage:focus-visible {
+    border-radius: 12px;
+}
+
+/* Bild passt standardmäßig komplett hinein; Klick auf die freie Fläche schließt */
+.lightbox__stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.lightbox__image {
+    display: block;
+    max-width: min(1400px, 100%);
+    max-height: 100%;
+    width: auto;
+    height: auto;
     border-radius: 10px;
+    background-color: white;
+    cursor: zoom-in;
+}
+
+/* herangezoomt: Bild in Lesegröße, Bereich lässt sich in alle Richtungen scrollen */
+.lightbox__stage.is-zoomed {
+    display: block;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.lightbox__stage.is-zoomed .lightbox__image {
+    width: max(100%, 1400px);
+    max-width: none;
+    max-height: none;
+    cursor: zoom-out;
+}
+
+.lightbox__help {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* Hochschulseite: Breakpoints */
+@media (max-width: 800px) {
+    .insight-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .program-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .campus-gallery {
+        --gallery-columns: 3;
+    }
+
+    .motivation {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding: 28px;
+    }
+
+    .motivation__art {
+        justify-self: start;
+    }
+}
+
+@media (max-width: 700px) {
+    .uni-page .cv {
+        gap: 48px;
+    }
+
+    .uni-hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .uni-hero__photo {
+        order: -1;
+        width: min(88%, 380px);
+    }
+}
+
+@media (max-width: 560px) {
+    .program {
+        padding: 22px 18px 24px;
+    }
+
+    .program__status {
+        font-size: 0.78rem;
+        letter-spacing: 0.05em;
+    }
+
+    .module-plan__frame {
+        padding: 6px;
+    }
+
+    .module-plan__hint {
+        font-size: 0.85rem;
+    }
+
+    .insight-grid {
+        gap: 14px;
+    }
+
+    .insight-card {
+        grid-template-columns: 44px minmax(0, 1fr);
+        column-gap: 14px;
+        padding: 20px 18px;
+    }
+
+    .insight-card__icon {
+        width: 24px;
+        height: 24px;
+        padding: 10px;
+        border-radius: 14px;
+    }
+
+    .campus-gallery {
+        --gallery-columns: 2;
+        --gallery-gap: 12px;
+    }
+
+    .campus-gallery li {
+        padding: 6px;
+        border-radius: 14px;
+    }
+
+    .campus-gallery img {
+        border-radius: 9px;
+    }
+
+    .motivation {
+        padding: 24px 18px;
+    }
+
+    .motivation__art {
+        max-width: 240px;
+    }
+
+    .motivation__circle {
+        font-size: 0.82rem;
+    }
+
+    .uni-links .btn {
+        width: 100%;
+    }
+
+    .lightbox {
+        padding: 10px;
+    }
+
+    .lightbox__title {
+        width: 100%;
+        font-size: 0.95rem;
+    }
+
+    .lightbox__help {
+        display: none;
+    }
+}
+
+@media (max-width: 360px) {
+    .uni-page .cv-projects {
+        padding: 20px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .module-plan__frame,
+    .lightbox__button {
+        transition: none;
+    }
+
+    .module-plan__trigger:hover .module-plan__frame {
+        transform: none;
+    }
+
+    .lightbox[open] {
+        animation: none;
+    }
 }
 
 
@@ -2236,30 +2881,10 @@ footer {
 }
 
 
-/* Ab 768px steht die Navigation im Seitenfluss (siehe MENÜ) und schafft den Abstand nach oben
-   selbst. Der große obere Rand ist nur auf Smartphones nötig, wo der Menü-Button über dem Inhalt schwebt.
-   24px entsprechen dem Abstand auf der Lebenslauf-Seite. */
-@media (min-width: 768px) {
-    .header-uni {
-        margin-top: 24px;
-    }
-}
-
-
 /* ----- RESPONSIVE ----- */
 @media (max-width: 800px) {
     .container-split,
-    .container-skills,
-    .header-uni,
-    .module {
+    .container-skills {
         flex-direction: column;
-    }
-
-    .header-uni {
-        text-align: center;
-    }
-
-    .module img {
-        max-width: 100%;
     }
 }

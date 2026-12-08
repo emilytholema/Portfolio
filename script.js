@@ -94,3 +94,76 @@ if (lampSwitch) {
         }
     });
 }
+
+
+// ----- Hochschulseite -----
+// Lightbox für die Modulpläne: natives <dialog> (hält den Fokus im Dialog, Esc schließt).
+// Schließen außerdem über den Button und per Klick neben das Bild; der Fokus springt danach
+// zurück auf den Modulplan, der geöffnet wurde. "Heranzoomen" zeigt das Bild in Lesegröße.
+const lightbox = document.getElementById("lightbox");
+const lightboxTriggers = document.querySelectorAll("[data-lightbox-src]");
+
+if (lightbox && lightboxTriggers.length > 0 && typeof lightbox.showModal === "function") {
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxStage = document.getElementById("lightboxStage");
+    const lightboxZoom = document.getElementById("lightboxZoom");
+    const lightboxClose = document.getElementById("lightboxClose");
+    const zoomLabel = lightboxZoom.querySelector(".lightbox__zoom-label");
+    let lastTrigger = null;
+
+    const setZoomed = (isZoomed) => {
+        lightboxStage.classList.toggle("is-zoomed", isZoomed);
+        lightboxZoom.setAttribute("aria-pressed", String(isZoomed));
+        zoomLabel.textContent = isZoomed ? "Ganzes Bild" : "Heranzoomen";
+
+        // herangezoomt lässt sich der Bereich auch mit den Pfeiltasten scrollen
+        if (isZoomed) {
+            lightboxStage.setAttribute("tabindex", "0");
+            lightboxStage.setAttribute("aria-label", "Vergrößerter Modulplan, mit Pfeiltasten verschiebbar");
+        } else {
+            lightboxStage.removeAttribute("tabindex");
+            lightboxStage.removeAttribute("aria-label");
+            lightboxStage.scrollTo(0, 0);
+        }
+    };
+
+    lightboxTriggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+            lastTrigger = trigger;
+            lightboxImage.src = trigger.dataset.lightboxSrc;
+            lightboxImage.alt = trigger.dataset.lightboxAlt || "";
+            lightboxTitle.textContent = trigger.dataset.lightboxTitle || "Modulplan";
+            setZoomed(false);
+            lightbox.showModal();
+            lightboxClose.focus();
+        });
+    });
+
+    lightboxZoom.addEventListener("click", () => {
+        setZoomed(!lightboxStage.classList.contains("is-zoomed"));
+    });
+
+    // Klick aufs Bild wechselt zwischen ganzem Bild und Lesegröße
+    lightboxImage.addEventListener("click", () => {
+        setZoomed(!lightboxStage.classList.contains("is-zoomed"));
+    });
+
+    lightboxClose.addEventListener("click", () => {
+        lightbox.close();
+    });
+
+    // Klick neben das Bild (Hintergrund oder freie Fläche) schließt
+    lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox || event.target === lightboxStage) {
+            lightbox.close();
+        }
+    });
+
+    lightbox.addEventListener("close", () => {
+        setZoomed(false);
+        if (lastTrigger) {
+            lastTrigger.focus();
+        }
+    });
+}

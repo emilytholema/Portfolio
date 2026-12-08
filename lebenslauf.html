@@ -44,7 +44,8 @@
                         <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" /></svg>
                         Lebenslauf als PDF
                     </a>
-                    <a href="./projekte.html" class="btn btn--secondary">Meine Projekte</a>
+                    <!-- Verweis auf die Projektseite: ein- und ausblenden über den Schalter oben in style.css -->
+                    <a href="./projekte.html" class="btn btn--secondary" data-projekte-verweis>Meine Projekte</a>
                 </div>
             </div>
 
@@ -169,7 +170,8 @@
 
         <!-- 5. + 6. Projekte und Kontakt -->
         <div class="cv-closing">
-            <section class="cv-projects" aria-labelledby="projekte-titel">
+            <!-- Verweis auf die Projektseite: ein- und ausblenden über den Schalter oben in style.css -->
+            <section class="cv-projects" aria-labelledby="projekte-titel" data-projekte-verweis>
                 <h2 id="projekte-titel">Meine Projekte</h2>
                 <p>Neben meinem Studium beschäftige ich mich auch privat mit Webentwicklung und der Umsetzung eigener Projekte. Einen Einblick in meine bisherigen Arbeiten finden Sie in meiner Projektübersicht.</p>
                 <a href="./projekte.html" class="btn btn--light">Projekte ansehen</a>

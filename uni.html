@@ -4,12 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emily Tholema – Portfolio</title>
+    <title>Meine Hochschule – Emily Tholema</title>
+    <meta name="description" content="Mein Studium an der Hochschule Hannover: Angewandte Informatik, der geplante Wechsel zu Mediendesign-Informatik und Einblicke in Module und Projekte.">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
 <body class="uni-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
     <!-- Navigation: Desktop sichtbar, Smartphone als Menü -->
     <nav class="menu-container" aria-label="Hauptnavigation">
         <button class="menu-button" id="menuButton" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menuDropdown">☰</button>
@@ -22,49 +25,228 @@
         </ul>
     </nav>
 
-    <!-- Header -->
-    <header class="header-uni">
-        <img src="./images/uni-note.png">
-        <h1>Meine wunderschöne <br>
-            Hochschule :)</h1>
-    </header>
+    <!-- Container, Kopfbereich, Überschriften und Buttons teilen sich die Klassen mit der Lebenslaufseite (cv-…, btn) -->
+    <main id="inhalt" class="cv">
+        <!-- 1. Kopfbereich -->
+        <header class="cv-hero uni-hero">
+            <div class="cv-hero__text">
+                <p class="cv-eyebrow">Mein Studium</p>
+                <h1>Meine Hochschule</h1>
+                <p class="cv-hero__intro">
+                    Seit September 2024 studiere ich an der Hochschule Hannover. Besonders begeistert mich die
+                    Verbindung von theoretischen Grundlagen und praktischen Projekten. Während meines Studiums konnte
+                    ich bereits Erfahrungen in verschiedenen Bereichen der Informatik sammeln und herausfinden, welche
+                    Themen mich besonders interessieren.
+                </p>
+            </div>
 
-    <!-- Uni-Beschreibung -->
-    <section class="uni-description">
-        <p>Die <b>Hochschule Hannover</b> bietet ein praxisnahes Informatikstudium, 
-            bei dem theoretische Inhalte direkt in Projekten angewendet werden. 
-            So konnte ich seit September 2024 bereits Einblicke in Bereiche wie Programmierung, Datenbanken und Webentwicklung gewinnen.</p>
+            <!-- mit Klebestreifen befestigtes Foto, wie auf der Pinnwand der Startseite -->
+            <div class="uni-hero__photo">
+                <img src="./images/uni-note.png" alt="Campus der Hochschule Hannover an einem sonnigen Tag, als Foto mit Klebestreifen" width="578" height="341">
+            </div>
+        </header>
 
-    </section>
+        <!-- 2. Meine Studiengänge mit beiden Modulplänen -->
+        <section class="programs" aria-labelledby="studiengaenge-titel">
+            <h2 id="studiengaenge-titel">Meine Studiengänge</h2>
 
-    <!-- Modulplan -->
-    <section class="module">
-        <div>
-            <h2>Unser Modulplan:</h2>
+            <div class="program-grid">
+                <article class="program" aria-labelledby="bin-titel">
+                    <p class="program__status program__status--current">
+                        <span class="program__dot" aria-hidden="true"></span>
+                        Aktueller Studiengang
+                    </p>
+                    <h3 id="bin-titel">Angewandte Informatik (BIN)</h3>
+                    <p class="program__degree">Bachelor of Science</p>
+                    <p class="program__meta">
+                        <svg class="program__meta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
+                        Seit September 2024 · aktuell 5. Semester
+                    </p>
+                    <p class="program__text">
+                        Im Studium der Angewandten Informatik habe ich mir grundlegende Kenntnisse in der
+                        Programmierung, in Datenbanksystemen, Algorithmen und weiteren Bereichen der Informatik
+                        angeeignet. Besonders interessant finde ich die praktische Anwendung dieser Kenntnisse in
+                        eigenen Projekten.
+                    </p>
 
-            <p>Im Rahmen des <b>Startprojekts</b> entwickelte ich gemeinsam in einer fünfköpfigen Gruppe ein Spiel mit
-                Greenfoot. <br><br>
+                    <figure class="module-plan">
+                        <button class="module-plan__trigger" type="button" aria-haspopup="dialog"
+                            data-lightbox-src="./images/Modulplan.png"
+                            data-lightbox-alt="Modulplan des Bachelorstudiengangs Angewandte Informatik (BIN) mit sechs Semestern"
+                            data-lightbox-title="Modulplan Angewandte Informatik (BIN)">
+                            <span class="module-plan__frame">
+                                <img src="./images/Modulplan.png" alt="Modulplan des Bachelorstudiengangs Angewandte Informatik (BIN) mit sechs Semestern" width="1808" height="1214" loading="lazy">
+                            </span>
+                            <span class="module-plan__hint">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m20 20-4.5-4.5M10.5 7.5v6M7.5 10.5h6" /></svg>
+                                Modulplan vergrößern
+                            </span>
+                        </button>
+                        <figcaption>Modulplan Angewandte Informatik (BIN)</figcaption>
+                    </figure>
+                </article>
 
-                Im <b>Programmierprojekt</b> des 3. Semesters programmierten wir in einer sechsköpfigen Gruppe eine
-                Spielesammlung,
-                bei der jede Person ein eigenes Spiel konzipierte und implementierte. Die einzelnen Spiele wurden so
-                integriert,
-                dass sie über eine gemeinsame Benutzeroberfläche in einem zentralen Fenster gestartet werden konnten.
-            </p>
-        </div>
-        <img src="./images/Modulplan.png" alt="Modulplan Fak. 4">
-    </section>
+                <article class="program" aria-labelledby="mdi-titel">
+                    <p class="program__status program__status--planned">
+                        <span class="program__dot" aria-hidden="true"></span>
+                        Geplanter Wechsel
+                    </p>
+                    <h3 id="mdi-titel">Mediendesign-Informatik (MDI)</h3>
+                    <p class="program__degree">Bachelor of Science</p>
+                    <p class="program__meta">
+                        <svg class="program__meta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h13m0 0-4.5-4.5M17 12l-4.5 4.5M20 5v14" /></svg>
+                        Geplanter Studiengangwechsel im März 2027
+                    </p>
+                    <p class="program__text">
+                        Da ich mich besonders für die Verbindung von Informatik und kreativer Gestaltung interessiere,
+                        möchte ich mein Studium ab März 2027 im Studiengang Mediendesign-Informatik fortsetzen. Bereits
+                        jetzt belege ich mit Usability und Bildbearbeitung erste Module aus diesem Studiengang.
+                    </p>
 
-    <!-- Fotoreihe -->
-    <section class="uni-photoGallery">
-        <img src="./images/uni1.jpg">
-        <img src="./images/uni2.jpg">
-        <img src="./images/uni3.jpg">
-        <img src="./images/uni4.jpg">
-        <img src="./images/uni5.jpg">
-    </section>
+                    <figure class="module-plan">
+                        <button class="module-plan__trigger" type="button" aria-haspopup="dialog"
+                            data-lightbox-src="./images/Modulplan_MDI.png"
+                            data-lightbox-alt="Modulplan des Bachelorstudiengangs Mediendesign-Informatik (MDI) mit sieben Semestern"
+                            data-lightbox-title="Modulplan Mediendesign-Informatik (MDI)">
+                            <span class="module-plan__frame">
+                                <img src="./images/Modulplan_MDI.png" alt="Modulplan des Bachelorstudiengangs Mediendesign-Informatik (MDI) mit sieben Semestern" width="1802" height="1068" loading="lazy">
+                            </span>
+                            <span class="module-plan__hint">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m20 20-4.5-4.5M10.5 7.5v6M7.5 10.5h6" /></svg>
+                                Modulplan vergrößern
+                            </span>
+                        </button>
+                        <figcaption>Modulplan Mediendesign-Informatik (MDI)</figcaption>
+                    </figure>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. Warum Mediendesign-Informatik? -->
+        <section class="motivation" aria-labelledby="motivation-titel">
+            <!-- kleine Deko: Informatik und Gestaltung überschneiden sich -->
+            <div class="motivation__art" aria-hidden="true">
+                <span class="motivation__circle motivation__circle--tech">Informatik</span>
+                <span class="motivation__circle motivation__circle--design">Gestaltung</span>
+            </div>
+
+            <div class="motivation__text">
+                <h2 id="motivation-titel">Warum Mediendesign-Informatik?</h2>
+                <p>
+                    Schon während meines Informatikstudiums habe ich gemerkt, dass mich besonders die Bereiche
+                    interessieren, in denen technische und gestalterische Fähigkeiten zusammenkommen. An der
+                    Webentwicklung gefällt mir beispielsweise, dass ich sowohl programmieren als auch kreativ gestalten
+                    kann.
+                </p>
+                <p>
+                    Mit dem Wechsel zu Mediendesign-Informatik möchte ich diese Interessen stärker miteinander
+                    verbinden und mich sowohl technisch als auch gestalterisch weiterentwickeln.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. Einblicke in mein Studium -->
+        <section class="insights" aria-labelledby="einblicke-titel">
+            <h2 id="einblicke-titel">Einblicke in mein Studium</h2>
+
+            <ul class="insight-grid">
+                <li class="insight-card">
+                    <svg class="insight-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="7" width="19" height="11" rx="5.5" /><path d="M7.5 10.5v4M5.5 12.5h4" /><circle cx="15.5" cy="11.5" r="0.6" /><circle cx="17.5" cy="13.5" r="0.6" /></svg>
+                    <p class="insight-card__label">Angewandte Informatik · 1. Semester</p>
+                    <h3>Startprojekt</h3>
+                    <p>
+                        Im Rahmen des Startprojekts entwickelte ich gemeinsam mit einer fünfköpfigen Gruppe ein Spiel
+                        mit Greenfoot. Dabei konnte ich erste Erfahrungen in der gemeinsamen Entwicklung eines
+                        Softwareprojekts sammeln.
+                    </p>
+                </li>
+                <li class="insight-card">
+                    <svg class="insight-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7.5" height="7.5" rx="2" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" /><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" /></svg>
+                    <p class="insight-card__label">Angewandte Informatik · 3. Semester</p>
+                    <h3>Programmierprojekt</h3>
+                    <p>
+                        Im Programmierprojekt des dritten Semesters entwickelten wir in einer sechsköpfigen Gruppe eine
+                        Spielesammlung. Jede Person konzipierte und implementierte ein eigenes Spiel. Anschließend
+                        wurden die einzelnen Spiele in eine gemeinsame Benutzeroberfläche integriert.
+                    </p>
+                </li>
+                <li class="insight-card">
+                    <svg class="insight-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M9.5 6.5h5M9 10h6M9 13h3.5M11 18.5h2" /></svg>
+                    <p class="insight-card__label">Modul aus MDI · aktuell</p>
+                    <h3>Usability</h3>
+                    <p>
+                        Im Modul Usability beschäftige ich mich mit UX/UI-Design, Benutzerfreundlichkeit und der
+                        Gestaltung intuitiver Benutzeroberflächen. Aktuell entwickle ich im Rahmen eines Teamprojekts
+                        einen klickbaren Prototyp einer Rezepte-App in Figma.
+                    </p>
+                </li>
+                <li class="insight-card">
+                    <svg class="insight-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.6-1.6-2 0-3.3 1-.8 2.4-.7 3.6-.7A3.4 3.4 0 0 0 21 11.6 9 8.6 0 0 0 12 3Z" /><circle cx="7.5" cy="11" r="1.1" /><circle cx="10" cy="7" r="1.1" /><circle cx="15" cy="7.3" r="1.1" /></svg>
+                    <p class="insight-card__label">Modul aus MDI · aktuell</p>
+                    <h3>Bildbearbeitung</h3>
+                    <p>
+                        Im Modul Bildbearbeitung beschäftige ich mich mit digitaler Bildgestaltung, gestalterischen
+                        Grundlagen und der Wirkung von Farben.
+                    </p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 5. Hochschulgalerie -->
+        <section class="campus" aria-labelledby="campus-titel">
+            <h2 id="campus-titel">Einblicke in den Campus</h2>
+
+            <ul class="campus-gallery">
+                <li><img src="./images/uni1.jpg" alt="Innenhof mit verglastem Gebäude und begrüntem Rundbau" width="290" height="234" loading="lazy"></li>
+                <li><img src="./images/uni2.jpg" alt="Vorplatz mit Fahrradständern vor einem mehrstöckigen Hochschulgebäude" width="2045" height="1365" loading="lazy"></li>
+                <li><img src="./images/uni3.jpg" alt="Hochschulgebäude mit den Fahnen der Hochschule Hannover" width="250" height="170" loading="lazy"></li>
+                <li><img src="./images/uni4.jpg" alt="Gebäude mit großem H-Logo und dem Schriftzug Hochschule Hannover" width="768" height="576" loading="lazy"></li>
+                <li><img src="./images/uni5.jpg" alt="Sonniger Platz mit Tischen und Bänken zwischen Hochschulgebäuden" width="269" height="187" loading="lazy"></li>
+            </ul>
+        </section>
+
+        <!-- 6. Weiterführende Links (Aussehen wie der Projekte-Kasten im Lebenslauf) -->
+        <section class="cv-projects uni-links" aria-labelledby="links-titel">
+            <h2 id="links-titel">Weiterführende Informationen</h2>
+            <p>Wie mein Studium in meinen bisherigen Werdegang passt, erfahren Sie in meinem Lebenslauf.</p>
+            <div class="uni-links__actions">
+                <a href="./lebenslauf.html" class="btn btn--light">
+                    Zu meinem Lebenslauf
+                    <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m0 0-5-5m5 5-5 5" /></svg>
+                </a>
+                <a href="https://www.hs-hannover.de/" class="uni-links__external" target="_blank" rel="noopener">
+                    Webseite der Hochschule Hannover
+                    <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+                    <span class="visually-hidden">(öffnet in einem neuen Tab)</span>
+                </a>
+            </div>
+        </section>
+    </main>
 
     <footer>
         <p><b>Emily Tholema</b></p>
     </footer>
+
+    <!-- Lightbox für die Modulpläne (wird per JavaScript befüllt) -->
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle">
+        <div class="lightbox__bar">
+            <p class="lightbox__title" id="lightboxTitle">Modulplan</p>
+            <div class="lightbox__tools">
+                <button class="lightbox__button" id="lightboxZoom" type="button" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m20 20-4.5-4.5M7.5 10.5h6" /><path class="lightbox__zoom-plus" d="M10.5 7.5v6" /></svg>
+                    <span class="lightbox__zoom-label">Heranzoomen</span>
+                </button>
+                <button class="lightbox__button lightbox__button--close" id="lightboxClose" type="button" autofocus>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                    <span>Schließen</span>
+                </button>
+            </div>
+        </div>
+        <div class="lightbox__stage" id="lightboxStage">
+            <img class="lightbox__image" id="lightboxImage" src="./images/Modulplan.png" alt="Modulplan des Bachelorstudiengangs Angewandte Informatik (BIN) mit sechs Semestern" width="1808" height="1214">
+        </div>
+        <p class="lightbox__help">Schließen mit Esc oder per Klick neben das Bild.</p>
+    </dialog>
 </body>
+
+</html>
