@@ -29,8 +29,7 @@ a:hover {
 }
 
 /* ----- GEMEINSAME ELEMENTE ----- */
-.card,
-.personal-card {
+.card {
     background-color: #F3E3E6;
     border-radius: 25px;
     box-shadow: 0 10px 30px rgba(125, 90, 107, 0.08);
@@ -367,17 +366,19 @@ footer {
     }
 }
 
-/* über das Info-Symbol geöffnet: bleibt sichtbar, bis es wieder geschlossen wird */
+/* über das Info-Symbol geöffnet: blendet ruhig ein und bleibt sichtbar, bis es wieder geschlossen wird */
 .hint-box.is-open .hint {
     animation: none;
     opacity: 1;
     visibility: visible;
+    transition: opacity 0.6s ease, visibility 0s;
 }
 
 .hint-box.is-closed .hint {
     animation: none;
     opacity: 0;
     visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
 }
 
 /* --- Gegenstände im Zimmer --- */
@@ -413,10 +414,11 @@ footer {
 .pinboard-group {
     position: absolute;
     width: 28%;
-    right: 7%;
-    top: 10%;
+    /* hängt rechts an der Wand, hinter Bildschirm und Lampe (Schreibtisch liegt auf z-index 2) */
+    right: 2.5%;
+    top: 15%;
     aspect-ratio: 1214 / 911;
-    z-index: 3;
+    z-index: 1;
 }
 
 .pinboard {
@@ -512,6 +514,23 @@ footer {
     opacity: 0;
     transform: translate(var(--label-x, -50%), 4px);
     transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Hinweis geöffnet: Beschriftungen blenden ruhig ein, ohne Bewegung */
+.scene.show-labels .hotspot__label {
+    transition: opacity 0.6s ease;
+}
+
+/* Hinweis geöffnet: interaktive Gegenstände dezent hervorgehoben (nur Schatten, keine Bewegung) */
+.scene.show-labels .hotspot img {
+    filter: drop-shadow(0 0.3cqw 0.7cqw rgba(94, 67, 82, 0.22)) drop-shadow(0 0 0.55cqw rgba(216, 143, 167, 0.75));
+    transition: filter 0.8s ease;
+}
+
+.scene.show-labels .hotspot:hover img,
+.scene.show-labels .hotspot:focus-visible img {
+    filter: drop-shadow(0 0.5cqw 0.9cqw rgba(94, 67, 82, 0.35)) drop-shadow(0 0 0.5cqw rgba(216, 143, 167, 0.7));
+    transition: filter 0.35s ease;
 }
 
 .hotspot:hover .hotspot__label,
@@ -704,10 +723,10 @@ footer {
     }
 }
 
-/* einmaliges Anstupsen nach dem Laden (und beim Öffnen des Hinweises):
-   zeigt, welche Gegenstände interaktiv sind */
+/* einmaliges sanftes Aufleuchten nach dem Laden (und beim Öffnen des Hinweises):
+   zeigt, welche Gegenstände interaktiv sind – nur Schimmer, keine Bewegung */
 .scene.is-nudging .hotspot img {
-    animation: hotspotNudge 1.6s ease-in-out 1;
+    animation: hotspotNudge 2s ease-in-out 1;
 }
 
 .scene.is-nudging .uni-note img {
@@ -722,18 +741,10 @@ footer {
     animation: lampNudge 1.6s ease-in-out 0.75s 1;
 }
 
+/* Start- und Endwert kommen vom jeweiligen Grundzustand, dadurch kein Sprung am Ende */
 @keyframes hotspotNudge {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    35% {
-        transform: translateY(-2.5%);
-        filter: drop-shadow(0 0 0.9cqw rgba(216, 143, 167, 0.95));
-    }
-
-    60% {
-        transform: translateY(0);
+    45% {
+        filter: drop-shadow(0 0 0.8cqw rgba(216, 143, 167, 0.9));
     }
 }
 
@@ -898,7 +909,11 @@ footer {
     .hotspot img,
     .hotspot__label,
     .lamp-glow,
-    .hint-toggle {
+    .hint-toggle,
+    .hint-box.is-open .hint,
+    .hint-box.is-closed .hint,
+    .scene.show-labels .hotspot img,
+    .scene.show-labels .hotspot__label {
         transition: none;
     }
 
@@ -909,7 +924,9 @@ footer {
 }
 
 /* ----- LEBENSLAUF-SEITE ----- */
-.lebenslauf-page {
+/* Farben gelten auch für die persönliche Seite */
+.lebenslauf-page,
+.personal-page {
     --cv-bg: #F4E4E8;
     --cv-card: #FFFAFB;
     --cv-tint: #F8ECEF;
@@ -929,14 +946,16 @@ footer {
     padding: 28px 32px;
 }
 
-.lebenslauf-page h2 {
+.lebenslauf-page h2,
+.personal-page h2 {
     margin-bottom: 20px;
     font-size: 1.6rem;
     line-height: 1.25;
 }
 
 /* kleiner rosa Strich unter den Abschnittsüberschriften */
-.lebenslauf-page h2::after {
+.lebenslauf-page h2::after,
+.personal-page h2::after {
     content: "";
     display: block;
     width: 40px;
@@ -996,7 +1015,9 @@ footer {
 }
 
 .lebenslauf-page a:focus-visible,
-.lebenslauf-page summary:focus-visible {
+.lebenslauf-page summary:focus-visible,
+.personal-page a:focus-visible,
+.personal-page audio:focus-visible {
     outline: 3px solid var(--cv-mauve-dark);
     outline-offset: 3px;
     border-radius: 6px;
@@ -1025,7 +1046,8 @@ footer {
     transform: translateY(-2px);
 }
 
-.lebenslauf-page .btn:focus-visible {
+.lebenslauf-page .btn:focus-visible,
+.personal-page .btn:focus-visible {
     border-radius: 999px;
 }
 
@@ -1247,7 +1269,8 @@ footer {
     hyphens: manual;
 }
 
-.softskills ul {
+.softskills ul,
+.interest-list {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -1256,7 +1279,8 @@ footer {
     list-style: none;
 }
 
-.softskills li {
+.softskills li,
+.interest-list li {
     padding: 7px 16px;
     border: 1px solid var(--cv-border);
     border-radius: 999px;
@@ -1640,6 +1664,7 @@ footer {
 
 .header-uni img {
     width: 350px;
+    max-width: 100%;
     border-radius: 10px;
 }
 
@@ -1702,157 +1727,522 @@ footer {
 
 
 /* ----- PERSONAL-SEITE ----- */
-.personal-page {
-    overflow-x: hidden;
+/* Farben, Überschriften, Buttons, Container (.cv) und Kopfbereich (.cv-hero)
+   kommen von der Lebenslaufseite. Hier steht nur, was die persönliche Seite anders macht. */
+
+/* Beim Springen per Tastatur oder Link nichts unter der Navigation verstecken */
+:root:has(.personal-page) {
+    scroll-padding-top: 104px;
 }
 
-.header-personal {
-    width: min(1100px, 90%);
-    margin: 50px auto 70px;
+.personal-page .cv {
+    gap: 64px;
+}
+
+.personal-page h2 {
+    margin-bottom: 28px;
+    font-size: clamp(1.6rem, 1vw + 1.2rem, 2rem);
+}
+
+/* Kopfbereich */
+.personal-hero .cv-hero__intro + .cv-hero__intro {
+    margin-top: 14px;
+}
+
+/* kleine Regal-Gegenstände der Startseite rund um den Avatar */
+.cv-hero__avatar .personal-hero__deco {
+    position: absolute;
+    z-index: 2;
+    height: auto;
+    filter: drop-shadow(0 6px 10px rgba(125, 90, 107, 0.18));
+}
+
+.cv-hero__avatar .personal-hero__deco--ball {
+    left: -2%;
+    bottom: 4%;
+    width: 22%;
+}
+
+.cv-hero__avatar .personal-hero__deco--hoop {
+    right: -8%;
+    bottom: 26%;
+    width: 26%;
+    transform: rotate(8deg);
+}
+
+/* Geschichte: gestrichelter Weg links, der die Abschnitte verbindet */
+.story-path {
     position: relative;
     display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.header-personal h1 {
+    flex-direction: column;
+    gap: 48px;
     margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.header-personal img {
-    width: 110px;
-    height: 110px;
-    object-fit: cover;
-    border-radius: 50%;
+.story-path::before {
+    content: "";
     position: absolute;
-    right: 0;
-    top: -10px;
-    background-color: white;
+    left: 9px;
+    top: 14px;
+    bottom: 14px;
+    border-left: 2px dashed rgba(125, 90, 107, 0.35);
 }
 
-.personal-einleitung {
-    text-align: center;
-    margin-bottom: 70px;
-}
-
-.personal-einleitung p {
-    max-width: 500px;
-    margin: 0 auto 14px;
-    font-size: 1.1rem;
-    line-height: 1.8;
-}
-
-.personal-einleitung p:first-child {
-    font-weight: 500;
-    font-size: 1.3rem;
-}
-
-.personal-einleitung p:last-child {
-    margin-bottom: 0;
-}
-
-.personal-card {
-    width: min(1100px, 90%);
-    margin: 0 auto 40px;
-    padding: 38px 30px;
-}
-
-.personal-card h2 {
-    font-size: 2rem;
-    margin-bottom: 30px;
-}
-
-.hobby-card h2 {
-    font-size: 1.9rem;
-}
-
-.hobby-card h3 {
-    font-size: 1.5rem;
-    margin-bottom: 10px;
-}
-
-.hobby-card p,
-.hobby-sonstiges,
-.story-text p {
-    font-size: 1.05rem;
-}
-
-.hobby-card p {
-    max-width: 900px;
-}
-
-.hobby-item {
+.story-step {
     position: relative;
-    margin-bottom: 28px;
-    padding-right: 140px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    align-items: center;
+    gap: 40px;
+    padding-left: 52px;
 }
 
-.hover-hobbyImg {
+/* Punkt auf dem Weg */
+.story-step::before {
+    content: "";
     position: absolute;
-    top: 50%;
-    right: 20px;
-    width: 90px;
-    height: 90px;
-    padding: 12px;
-    object-fit: contain;
-    opacity: 0;
-    transform: translateY(-50%) scale(0.9);
-    transition: all 0.3s ease;
+    left: 0;
+    top: 6px;
+    width: 20px;
+    height: 20px;
+    box-sizing: border-box;
+    border: 3px solid var(--cv-mauve);
+    border-radius: 50%;
+    background-color: var(--cv-bg);
 }
 
-.hobby-item:hover .hover-hobbyImg {
-    opacity: 1;
-    transform: translateY(-50%) scale(1);
+/* Foto steht bei jedem zweiten Abschnitt links */
+.story-step:not(.story-step--reverse) .story-photo {
+    order: -1;
 }
 
-.hobby-sonstiges {
-    margin-top: 35px;
+.story-step:not(.story-step--reverse) {
+    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
 }
 
-.story-card h2 {
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto 40px;
+.story-step.story-step--highlight,
+.story-step.story-step--today {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* bei Abschnitten mit Foto sitzt der Punkt auf Höhe der Mitte */
+.story-step:not(.story-step--highlight):not(.story-step--today)::before {
+    top: calc(50% - 10px);
+}
+
+.story-step--highlight::before,
+.story-step--today::before {
+    background-color: var(--cv-rose);
+    box-shadow: 0 0 0 5px rgba(216, 143, 167, 0.3);
+}
+
+.story-step h3 {
+    margin: 0 0 10px;
+    font-size: 1.35rem;
     line-height: 1.3;
 }
 
-.story-grid {
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-content: center;
-    align-items: center;
-    gap: 30px 70px;
-}
-
-.story-text {
-    max-width: 400px;
-}
-
-.story-text p {
-    line-height: 1.7;
-    margin-bottom: 18px;
-}
-
-.story-text p:last-child {
-    margin-bottom: 0;
-}
-
-.story-image {
-    display: flex;
-    justify-content: center;
-}
-
-.story-image img {
-    width: 100%;
-    max-width: 480px;
-    border-radius: 10px;
+.story-step__label {
     display: block;
+    margin-bottom: 2px;
+    color: var(--cv-mauve);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
-audio {
+.story-step__text {
+    max-width: 58ch;
+}
+
+.story-step__text p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.story-step__text .btn {
+    margin-top: 20px;
+}
+
+/* Fotos wie eingeklebte Abzüge, leicht schräg */
+.story-photo {
+    margin: 0;
+    padding: 10px;
+    border-radius: 18px;
+    background-color: var(--cv-card);
+    box-shadow: 0 12px 28px rgba(125, 90, 107, 0.14);
+    transform: rotate(-1.5deg);
+}
+
+.story-step--reverse .story-photo {
+    transform: rotate(1.5deg);
+}
+
+.story-photo img {
+    display: block;
     width: 100%;
-    max-width: 400px;
-    margin-top: 15px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Highlight: Weltmeisterschaft und Radiointerview */
+.story-highlight {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+    padding: 32px;
+    border: 1px solid rgba(125, 90, 107, 0.18);
+    border-radius: 25px;
+    background: linear-gradient(135deg, #F7DDE6, #EDCCD9);
+    box-shadow: 0 12px 32px rgba(125, 90, 107, 0.12);
+}
+
+/* dezenter gestrichelter Kreis als Deko */
+.story-highlight::after {
+    content: "";
+    position: absolute;
+    right: -70px;
+    top: -90px;
+    width: 220px;
+    height: 220px;
+    border: 2px dashed rgba(125, 90, 107, 0.22);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.story-highlight > * {
+    position: relative;
+    z-index: 1;
+}
+
+.story-highlight h3 {
+    margin: 0 0 12px;
+    font-size: clamp(1.35rem, 0.8vw + 1.1rem, 1.7rem);
+    line-height: 1.25;
+}
+
+.story-highlight__badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    margin-bottom: 12px;
+    padding: 4px 14px 4px 10px;
+    border-radius: 999px;
+    background-color: var(--cv-mauve-dark);
+    color: white;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.story-highlight__badge svg {
+    width: 16px;
+    height: 16px;
+    fill: #F3C6D5;
+}
+
+.story-highlight p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.radio {
+    padding: 22px;
+    border-radius: 20px;
+    background-color: var(--cv-card);
+    box-shadow: 0 8px 22px rgba(125, 90, 107, 0.12);
+}
+
+.radio__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.radio__icon {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background-color: var(--cv-tint);
+    fill: none;
+    stroke: var(--cv-mauve);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.radio h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.3;
+}
+
+.radio p {
+    font-size: 1rem;
+}
+
+.radio audio {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    border-radius: 999px;
+}
+
+.radio .radio__meta {
+    margin-top: 8px;
+    color: var(--cv-muted);
+    font-size: 0.9rem;
+}
+
+/* Heute: Text ohne Foto, dafür etwas schmaler */
+.story-step--today .story-step__text {
+    max-width: 66ch;
+}
+
+/* Hobbys: Karten ohne Hover-Effekt, damit sie nicht wie Buttons wirken */
+.hobby-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hobby-card {
+    --hobby-tint: var(--cv-tint);
+    padding: 24px 22px 26px;
+    border: 1px solid var(--cv-border);
+    border-radius: 22px;
+    background-color: var(--cv-card);
+    box-shadow: 0 8px 24px rgba(125, 90, 107, 0.08);
+}
+
+.hobby-card--volleyball { --hobby-tint: #F3DDE5; }
+.hobby-card--fitness    { --hobby-tint: #EEE2EA; }
+.hobby-card--sticken    { --hobby-tint: #F6E4DC; }
+.hobby-card--yoga       { --hobby-tint: #E9CFDA; }
+
+/* Illustration auf einer weichen Form mit gestricheltem Ring wie beim Avatar */
+.hobby-card__art {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    margin: 6px 0 20px 6px;
+    border-radius: 58% 42% 55% 45% / 48% 55% 45% 52%;
+    background-color: var(--hobby-tint);
+    outline: 2px dashed rgba(125, 90, 107, 0.22);
+    outline-offset: 5px;
+}
+
+.hobby-card__art img {
+    display: block;
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+}
+
+.hobby-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
+.hobby-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Weitere Interessen als dezente Textelemente (Aussehen wie Soft Skills) */
+.interests {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 32px;
+}
+
+.interests h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    color: var(--cv-mauve-dark);
+}
+
+/* Persönliche Seite: Breakpoints */
+@media (max-width: 1100px) {
+    .hobby-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1000px) {
+    .story-step {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+        gap: 32px;
+    }
+
+    .story-step:not(.story-step--reverse) {
+        grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .story-highlight {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .personal-page .cv {
+        gap: 48px;
+    }
+
+    /* Text und Foto untereinander, Foto nach dem Text */
+    .story-step,
+    .story-step:not(.story-step--reverse) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding-left: 36px;
+    }
+
+    .story-step:not(.story-step--reverse) .story-photo {
+        order: 0;
+    }
+
+    .story-step:not(.story-step--highlight):not(.story-step--today)::before {
+        top: 6px;
+    }
+
+    .story-photo {
+        max-width: 380px;
+    }
+
+    .story-path {
+        gap: 40px;
+    }
+
+    .story-path::before {
+        left: 7px;
+    }
+
+    .story-step::before {
+        width: 16px;
+        height: 16px;
+    }
+
+    .story-highlight {
+        padding: 24px 20px;
+    }
+
+    .story-highlight::after {
+        display: none;
+    }
+
+    .radio {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 560px) {
+    /* Hobbykarten: eine Spalte, Illustration links neben dem Text */
+    .hobby-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .hobby-card {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr);
+        column-gap: 18px;
+        align-items: start;
+        padding: 20px 18px;
+    }
+
+    .hobby-card__art {
+        grid-row: span 2;
+        width: 60px;
+        height: 60px;
+        margin: 4px 0 0 4px;
+        outline-offset: 3px;
+    }
+
+    .hobby-card__art img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .hobby-card h3 {
+        margin-bottom: 4px;
+        font-size: 1.15rem;
+    }
+
+    .interests {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 400px) {
+    .story-step,
+    .story-step:not(.story-step--reverse) {
+        padding-left: 28px;
+    }
+
+    .story-path::before {
+        left: 6px;
+    }
+
+    .story-step::before {
+        width: 14px;
+        height: 14px;
+        border-width: 2px;
+    }
+
+    /* Highlight nutzt die volle Breite, damit der Audioplayer Zeit und Dauer anzeigen kann */
+    .story-step.story-step--highlight {
+        padding-left: 0;
+    }
+
+    .story-step--highlight::before {
+        display: none;
+    }
+
+    .story-highlight {
+        padding: 20px 16px;
+    }
+
+    .story-highlight__badge {
+        font-size: 0.74rem;
+        letter-spacing: 0.03em;
+    }
+
+    .radio {
+        padding: 16px 12px;
+    }
+}
+
+
+/* Ab 768px steht die Navigation im Seitenfluss (siehe MENÜ) und schafft den Abstand nach oben
+   selbst. Der große obere Rand ist nur auf Smartphones nötig, wo der Menü-Button über dem Inhalt schwebt.
+   24px entsprechen dem Abstand auf der Lebenslauf-Seite. */
+@media (min-width: 768px) {
+    .header-uni {
+        margin-top: 24px;
+    }
 }
 
 
@@ -1861,54 +2251,14 @@ audio {
     .container-split,
     .container-skills,
     .header-uni,
-    .module,
-    .header-personal {
+    .module {
         flex-direction: column;
     }
 
-    .header-uni,
-    .header-personal {
+    .header-uni {
         text-align: center;
     }
 
-    .header-personal {
-        gap: 20px;
-        justify-content: center;
-        padding-top: 20px;
-    }
-
-    .header-personal img {
-        position: static;
-        width: 90px;
-        height: 90px;
-        margin-left: 0;
-    }
-
-    .personal-card {
-        padding: 28px 20px;
-    }
-
-    .personal-card h2 {
-        font-size: 1.6rem;
-    }
-
-    .hobby-card h3 {
-        font-size: 1.25rem;
-    }
-
-    .hobby-item {
-        padding-right: 0;
-    }
-
-    .hover-hobbyImg {
-        display: none;
-    }
-
-    .story-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .story-image img,
     .module img {
         max-width: 100%;
     }

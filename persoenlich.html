@@ -4,12 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emily Tholema – Portfolio</title>
+    <title>Persönliches – Emily Tholema</title>
+    <meta name="description" content="Persönliche Seite von Emily Tholema: wie ihre Begeisterung für Informatik entstanden ist und was sie neben dem Studium gerne macht.">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
 <body class="personal-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
     <!-- Navigation: Desktop sichtbar, Smartphone als Menü -->
     <nav class="menu-container" aria-label="Hauptnavigation">
         <button class="menu-button" id="menuButton" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menuDropdown">☰</button>
@@ -22,96 +25,159 @@
         </ul>
     </nav>
 
-    <!-- Header -->
-    <header class="header-personal">
-        <h1>Persönliches</h1>
-        <img src="./images/Emily.png" alt="Illustration von Emily Tholema">
-    </header>
-
-    <!-- Einleitung -->
-    <section class="personal-einleitung">
-        <p>Willkommen auf meiner persönlichen Seite!</p>
-        <p>Hier bekommen Sie einen Einblick in meine Hobbys und Interessen neben dem Studium.</p>
-        <p>Ich probiere gerne Neues aus und habe viele unterschiedliche Leidenschaften, die sich auch gerne von Woche zu Woche verändern. :)</p>
-        <p>Wenn Sie neugierig geworden sind und mehr über meine anderen Facetten erfahren möchten, sind Sie hier genau richtig.</p>
-    </section>
-
-    <!-- Hobbys -->
-    <section class="personal-card hobby-card">
-        <h2>Meine (momentanen) Hobbys</h2>
-
-        <div class="hobby-item">
-            <h3>1. Volleyball</h3>
-            <p>Ich spiele seit Anfang 2026 Volleyball beim Hochschulsport und starte ab Ende April zusätzlich mit Beachvolleyball. 
-                Es macht mir unglaublich viel Spaß und ist ein perfekter Ausgleich zum Studium.
-            </p>
-            <img src="./images/volleyball.svg" class="hover-hobbyImg">
-        </div>
-
-        <div class="hobby-item">
-            <h3>2. Fitnessstudio</h3>
-            <p>Ich gehe schon seit Ewigkeiten regelmäßig zweimal pro Woche ins Fitnessstudio und arbeite immer noch an meinem ersten Klimmzug
-                :)</p>
-                <img src="./images/hantel.svg" class="hover-hobbyImg">
-        </div>
-
-        <div class="hobby-item">
-            <h3>3. Sticken</h3>
-            <p>Zurzeit probiere ich mich an meinen ersten Stickprojekten aus 
-                und aktuell ist kein Kleidungsstück in meinem Schrank wirklich sicher vor mir.
-            </p>
-                <img src="./images/sticken.svg" class="hover-hobbyImg">
-        </div>
-
-        <div class="hobby-item">
-            <h3>4. Yoga</h3>
-            <p>Ich versuche, regelmäßig Yoga in meinen Alltag zu integrieren. 
-                Das klappt mal besser und mal schlechter, hilft mir aber sehr, einen Ausgleich zu finden.</p>
-                <img src="./images/yoga.svg" class="hover-hobbyImg">
-        </div>
-
-        <p class="hobby-sonstiges">
-            Was ich sonst noch so mache: lesen, wandern, joggen, Freunde treffen, programmieren, ...
-        </p>
-    </section>
-
-    <!-- Story -->
-    <section class="personal-card story-card">
-        <h2>Wie bin ich eigentlich zum Programmieren gekommen?</h2>
-
-        <div class="story-grid">
-            <div class="story-text">
-                <p>
-                    Ich habe schon früh angefangen, mich für Computer und Computerspiele zu interessieren, 
-                    vor allem, weil mein Vater und mein Bruder sich ebenfalls sehr dafür begeistern.
+    <!-- Kopfbereich, Container und Buttons teilen sich die Klassen mit der Lebenslaufseite (cv-…, btn) -->
+    <main id="inhalt" class="cv">
+        <!-- 1. Kopfbereich -->
+        <header class="cv-hero personal-hero">
+            <div class="cv-hero__text">
+                <p class="cv-eyebrow">Persönliches</p>
+                <h1>Ein bisschen mehr über mich</h1>
+                <p class="cv-hero__intro">
+                    Neben der Informatik begeistere ich mich für viele unterschiedliche Dinge. Ich bin gerne kreativ,
+                    sportlich aktiv und probiere immer wieder Neues aus.
+                </p>
+                <p class="cv-hero__intro">
+                    Hier erfahren Sie, wie meine Begeisterung für Informatik entstanden ist und was mich außerhalb
+                    meines Studiums beschäftigt.
                 </p>
             </div>
 
-            <div class="story-image">
-                <img src="./images/kinderbild_1.jpg" alt="Kind am Computer">
+            <div class="cv-hero__avatar">
+                <img src="./images/Emily.png" alt="Illustration von Emily Tholema" width="1503" height="1506">
+                <!-- kleine Gegenstände aus dem Regal der Startseite als Deko -->
+                <img class="personal-hero__deco personal-hero__deco--ball" src="./images/volleyball.svg" alt="">
+                <img class="personal-hero__deco personal-hero__deco--hoop" src="./images/sticken.svg" alt="">
             </div>
+        </header>
 
-            <div class="story-image">
-                <img src="./images/kinderbild_2.jpg" alt="Kinder am Laptop">
-            </div>
+        <!-- 2. bis 5. Meine Geschichte als zusammenhängender Weg -->
+        <section class="story" aria-labelledby="story-titel">
+            <h2 id="story-titel">Wie alles angefangen hat</h2>
 
-            <div class="story-text">
-                <p>
-                    In der 6. Klasse habe ich dann in der Roboter-AG angefangen.
-                </p>
-                <p>
-                    Dort haben wir mit dem Mindstorms-Roboter von Lego programmiert.
-                    Gemeinsam mit meiner Team-Partnerin habe ich mich damals sogar für die Weltmeisterschaft von Roberta 
-                    in Russland qualifiziert.
-                </p>
-                <p>Ein besonderes Highlight war ein Radiointerview zu diesem Wettbewerb, das Sie sich hier anhören können:</p>
-                <audio src="./images/radio.mp3" controls></audio>
+            <ol class="story-path">
+                <li class="story-step">
+                    <div class="story-step__text">
+                        <h3><span class="story-step__label">Meine Kindheit<span class="visually-hidden">:</span></span> Die ersten Berührungspunkte</h3>
+                        <p>
+                            Schon als Kind interessierte ich mich für Computer und Computerspiele. Diese Begeisterung
+                            wurde vor allem durch meinen Vater und meinen Bruder geweckt, die sich ebenfalls sehr dafür
+                            interessieren.
+                        </p>
+                    </div>
+                    <figure class="story-photo">
+                        <img src="./images/kinderbild_1.jpg" alt="Ich als Kleinkind an der Tastatur eines alten Computers" width="1024" height="768" loading="lazy">
+                    </figure>
+                </li>
+
+                <li class="story-step story-step--reverse">
+                    <div class="story-step__text">
+                        <h3><span class="story-step__label">6. Klasse<span class="visually-hidden">:</span></span> Meine ersten Schritte beim Programmieren</h3>
+                        <p>
+                            In der 6. Klasse begann ich in der Roboter-AG meiner Schule mit dem Programmieren. Dort
+                            sammelte ich mit LEGO Mindstorms meine ersten Programmiererfahrungen.
+                        </p>
+                    </div>
+                    <figure class="story-photo">
+                        <img src="./images/kinderbild_2.jpg" alt="Kinderfoto: Zwei Kinder schauen konzentriert auf einen Laptop" width="1600" height="1200" loading="lazy">
+                    </figure>
+                </li>
+
+                <!-- Highlight: dezent hervorgehoben, mit Radiointerview -->
+                <li class="story-step story-step--highlight">
+                    <div class="story-highlight">
+                        <div class="story-highlight__text">
+                            <h3>
+                                <span class="story-highlight__badge">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7Z" /></svg>
+                                    Ein besonderes Highlight<span class="visually-hidden">:</span>
+                                </span>
+                                Qualifikation für die Weltmeisterschaft
+                            </h3>
+                            <p>
+                                Gemeinsam mit meiner Teampartnerin qualifizierte ich mich damals für die
+                                Roberta-Weltmeisterschaft in Russland. Besonders in Erinnerung geblieben ist mir auch
+                                ein Radiointerview, das wir im Zusammenhang mit diesem Wettbewerb gegeben haben.
+                            </p>
+                        </div>
+
+                        <div class="radio">
+                            <div class="radio__head">
+                                <svg class="radio__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" /></svg>
+                                <h4 id="radio-titel">Mein damaliges Radiointerview</h4>
+                            </div>
+                            <p>Hier können Sie sich einen kleinen Ausschnitt aus dieser Zeit anhören.</p>
+                            <!-- nativer Player: Play/Pause, Zeit, Spulen, Lautstärke und Tastatur bringt der Browser mit -->
+                            <audio controls preload="metadata" aria-labelledby="radio-titel">
+                                <source src="./images/radio.mp3" type="audio/mpeg">
+                                Ihr Browser kann die Aufnahme nicht abspielen.
+                                <a href="./images/radio.mp3">Radiointerview als MP3 öffnen</a>
+                            </audio>
+                            <p class="radio__meta">Audio · etwa 1½ Minuten</p>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="story-step story-step--today">
+                    <div class="story-step__text">
+                        <h3><span class="story-step__label">Heute<span class="visually-hidden">:</span></span> Informatik trifft Kreativität</h3>
+                        <p>
+                            Heute studiere ich Angewandte Informatik an der Hochschule Hannover und interessiere mich
+                            besonders für Webentwicklung, Webdesign und Usability. Im März 2027 wechsle ich in den
+                            Studiengang Mediendesign-Informatik, um meine technischen Kenntnisse stärker mit
+                            gestalterischen Fähigkeiten zu verbinden.
+                        </p>
+                        <a href="./lebenslauf.html" class="btn btn--secondary">
+                            Mehr über meinen Werdegang
+                            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m0 0-5-5m5 5-5 5" /></svg>
+                        </a>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- 6. + 7. Hobbys und weitere Interessen -->
+        <section class="hobbies" aria-labelledby="hobbys-titel">
+            <h2 id="hobbys-titel">Meine Hobbys &amp; Interessen</h2>
+
+            <!-- Illustrationen aus dem Regal der Startseite; alt="", weil der Name direkt darunter steht -->
+            <ul class="hobby-grid">
+                <li class="hobby-card hobby-card--volleyball">
+                    <div class="hobby-card__art"><img src="./images/volleyball.svg" alt=""></div>
+                    <h3>Volleyball</h3>
+                    <p>Seit Anfang 2026 spiele ich Volleyball beim Hochschulsport. Volleyball und Beachvolleyball machen mir unglaublich viel Spaß und sind für mich ein perfekter Ausgleich zum Studium.</p>
+                </li>
+                <li class="hobby-card hobby-card--fitness">
+                    <div class="hobby-card__art"><img src="./images/hantel.svg" alt=""></div>
+                    <h3>Fitnessstudio</h3>
+                    <p>Ich gehe schon seit einigen Jahren regelmäßig zweimal pro Woche ins Fitnessstudio und arbeite immer noch an meinem ersten Klimmzug. :)</p>
+                </li>
+                <li class="hobby-card hobby-card--sticken">
+                    <div class="hobby-card__art"><img src="./images/sticken.svg" alt=""></div>
+                    <h3>Sticken</h3>
+                    <p>Ich probiere mich gerne an verschiedenen Stickprojekten aus. Mittlerweile ist kein Kleidungsstück in meinem Schrank wirklich sicher vor mir.</p>
+                </li>
+                <li class="hobby-card hobby-card--yoga">
+                    <div class="hobby-card__art"><img src="./images/yoga.svg" alt=""></div>
+                    <h3>Yoga</h3>
+                    <p>Ich versuche, regelmäßig Yoga in meinen Alltag zu integrieren. Das klappt mal besser und mal schlechter, hilft mir aber sehr, einen Ausgleich zu finden.</p>
+                </li>
+            </ul>
+
+            <div class="interests">
+                <h3>Was ich sonst noch gerne mache</h3>
+                <ul class="interest-list">
+                    <li>Lesen</li>
+                    <li>Wandern</li>
+                    <li>Joggen</li>
+                    <li>Freunde treffen</li>
+                    <li>Programmieren</li>
+                </ul>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <footer>
-        <p>Emily Tholema</p>
+        <p><b>Emily Tholema</b></p>
     </footer>
 </body>
 
