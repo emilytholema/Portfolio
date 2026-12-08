@@ -10,18 +10,17 @@
 </head>
 
 <body class="uni-page">
-    <!-- Menü Dropdown -->
-    <div class="menu-container">
-        <button class="menu-button" id="menuButton" aria-label="Menü öffnen">
-            ☰
-        </button>
+    <!-- Navigation: Desktop sichtbar, Smartphone als Menü -->
+    <nav class="menu-container" aria-label="Hauptnavigation">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menuDropdown">☰</button>
 
-        <div class="menu-dropdown" id="menuDropdown">
-            <a href="./index.html">Startseite</a>
-            <a href="./lebenslauf.html">Lebenslauf</a>
-            <a href="./persoenlich.html">Persönliches</a>
-        </div>
-    </div>
+        <ul class="menu-dropdown" id="menuDropdown">
+            <li><a href="./index.html">Startseite</a></li>
+            <li><a href="./lebenslauf.html">Lebenslauf</a></li>
+            <li><a href="./uni.html" aria-current="page">Meine Hochschule</a></li>
+            <li><a href="./persoenlich.html">Persönliches</a></li>
+        </ul>
+    </nav>
 
     <!-- Header -->
     <header class="header-uni">
@@ -46,7 +45,7 @@
             <p>Im Rahmen des <b>Startprojekts</b> entwickelte ich gemeinsam in einer fünfköpfigen Gruppe ein Spiel mit
                 Greenfoot. <br><br>
 
-                Im <b>Programmierprojekt</b>, des 3. Semesters, programmierten wir in einer sechsköpfigen Gruppe eine
+                Im <b>Programmierprojekt</b> des 3. Semesters programmierten wir in einer sechsköpfigen Gruppe eine
                 Spielesammlung,
                 bei der jede Person ein eigenes Spiel konzipierte und implementierte. Die einzelnen Spiele wurden so
                 integriert,

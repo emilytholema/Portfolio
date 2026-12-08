@@ -30,8 +30,7 @@ a:hover {
 
 /* ----- GEMEINSAME ELEMENTE ----- */
 .card,
-.personal-card,
-.full-container {
+.personal-card {
     background-color: #F3E3E6;
     border-radius: 25px;
     box-shadow: 0 10px 30px rgba(125, 90, 107, 0.08);
@@ -48,7 +47,8 @@ footer {
 }
 
 
-/* ----- MENÜ ---- */
+/* ----- MENÜ ----- */
+/* Smartphone: Menü-Button mit Dropdown, ab 768px: sichtbare Navigation */
 .menu-container {
     position: fixed;
     top: 24px;
@@ -74,7 +74,7 @@ footer {
 
 .menu-button:hover {
     transform: translateY(-1px);
-    background-color: #D88FA7;
+    background-color: #5E4352;
 }
 
 .menu-dropdown {
@@ -82,9 +82,11 @@ footer {
     top: 68px;
     right: 0;
     min-width: 220px;
+    margin: 0;
     padding: 10px;
+    list-style: none;
     border-radius: 18px;
-    background-color: rgba(255, 248, 248, 0.92);
+    background-color: rgba(255, 248, 248, 0.96);
     backdrop-filter: blur(10px);
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.10);
     display: flex;
@@ -101,33 +103,131 @@ footer {
     transform: translateY(0);
 }
 
+.menu-dropdown li:not(:last-child) {
+    border-bottom: 1px solid rgba(63, 53, 55, 0.08);
+}
+
 .menu-dropdown a {
     display: block;
     padding: 12px 14px;
+    border-radius: 12px;
     font-size: 1.05rem;
     color: #3F3537;
     text-decoration: none;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.menu-dropdown a:not(:last-child) {
-    border-bottom: 1px solid rgba(63, 53, 55, 0.08);
+.menu-dropdown a:hover {
+    background-color: rgba(216, 143, 167, 0.18);
+    color: #5E4352;
+    text-decoration: none;
 }
 
-.menu-dropdown a:hover {
-    background-color: rgba(216, 143, 167, 0.14);
-    color: #7D5A6B;
+.menu-dropdown a[aria-current="page"] {
+    font-weight: bold;
+    color: #5E4352;
+    background-color: rgba(216, 143, 167, 0.22);
+}
+
+.menu-button:focus-visible,
+.menu-dropdown a:focus-visible {
+    outline: 3px solid #5E4352;
+    outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+    /* Navigation liegt im Seitenfluss und bleibt beim Scrollen oben rechts sichtbar */
+    .menu-container {
+        position: sticky;
+        top: 16px;
+        right: auto;
+        display: flex;
+        justify-content: flex-end;
+        padding: 16px 24px 0;
+        pointer-events: none;
+    }
+
+    .menu-button {
+        display: none;
+    }
+
+    .menu-dropdown {
+        position: static;
+        flex-direction: row;
+        gap: 2px;
+        min-width: 0;
+        padding: 6px;
+        border-radius: 999px;
+        border: 1px solid rgba(125, 90, 107, 0.14);
+        box-shadow: 0 8px 24px rgba(125, 90, 107, 0.12);
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+    }
+
+    .menu-dropdown li:not(:last-child) {
+        border-bottom: none;
+    }
+
+    .menu-dropdown a {
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    .menu-dropdown a[aria-current="page"],
+    .menu-dropdown a[aria-current="page"]:hover {
+        color: white;
+        background-color: #7D5A6B;
+    }
+
+    /* Startseite: Szene füllt den Bildschirm, Navigation schwebt darüber */
+    .home .menu-container {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        padding: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-button,
+    .menu-dropdown,
+    .menu-dropdown a {
+        transition: none;
+    }
+
+    .menu-button:hover {
+        transform: none;
+    }
 }
 
 
 /* ----- HOME ----- */
+/* Die Startseite ist ein illustriertes Arbeitszimmer.
+   Große Bildschirme: Szene im Querformat (1200 × 700), füllt den Bildschirm.
+   Smartphones / Tablets im Hochformat: Begrüßung oben, Zimmer darunter im Hochformat
+   (siehe Media Query weiter unten). Alle Positionen sind Prozentwerte. */
 .home {
+    --home-mauve: #7D5A6B;
+    --home-mauve-dark: #5E4352;
+    --home-rose: #D88FA7;
     overflow: hidden;
 }
 
-.container {
+.home .container {
+    /* oberer Streifen für die Navigation, damit sie nichts im Zimmer verdeckt */
+    --nav-space: 88px;
+    box-sizing: border-box;
     width: 100%;
     height: 100vh;
+    height: 100dvh;
+    padding-top: var(--nav-space);
+    /* Tischbeine ragen unten aus der Szene: abschneiden, ohne dass die Seite scrollbar wird */
+    overflow: hidden;
+    overflow: clip;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -135,80 +235,152 @@ footer {
 
 .scene {
     position: relative;
-    width: min(100vw, calc(100vh * 1200 / 700));
+    width: min(100vw, calc((100vh - var(--nav-space)) * 1200 / 700));
+    width: min(100vw, calc((100dvh - var(--nav-space)) * 1200 / 700));
     aspect-ratio: 1200 / 700;
+    /* Schriftgrößen der Begrüßung wachsen mit der Szene mit (cqw = 1 % der Szenenbreite) */
+    container-type: inline-size;
+}
+
+.room {
+    position: absolute;
+    inset: 0;
+}
+
+.room img {
+    display: block;
+    height: auto;
+    max-width: none;
+}
+
+/* --- Begrüßung an der freien Wand zwischen Pflanze und Pinnwand --- */
+.intro {
+    position: absolute;
+    left: 40%;
+    width: 24%;
+    top: 3.5%;
+    z-index: 5;
+    text-align: center;
+}
+
+.intro__eyebrow {
+    margin-bottom: 0.6em;
+    color: var(--home-mauve-dark);
+    font-size: clamp(0.72rem, 0.8cqw, 1rem);
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+.intro__title {
+    margin: 0;
+    color: #3F3537;
+    font-size: clamp(1.45rem, 2.6cqw, 3.2rem);
+    line-height: 1.1;
+}
+
+/* kleiner rosa Strich wie bei den Überschriften im Lebenslauf */
+.intro__title::after {
+    content: "";
+    display: block;
+    width: 2.6cqw;
+    min-width: 28px;
+    height: 4px;
+    margin: 0.3em auto 0.35em;
+    border-radius: 4px;
+    background-color: var(--home-rose);
+}
+
+.intro__role {
+    margin-bottom: 0.55em;
+    color: var(--home-mauve);
+    font-size: clamp(0.85rem, 1.12cqw, 1.3rem);
+    font-weight: bold;
+    line-height: 1.35;
+}
+
+.intro__role span {
+    white-space: nowrap;
+}
+
+.intro__text {
+    font-size: clamp(0.85rem, 1.08cqw, 1.25rem);
+    line-height: 1.5;
+}
+
+/* --- Hinweis oben links mit Info-Symbol --- */
+.hint-box {
+    position: absolute;
+    left: 2%;
+    top: 2%;
+    width: 26.5%;
+    z-index: 6;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.hint-toggle {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 2px solid var(--home-mauve);
+    border-radius: 50%;
+    background-color: rgba(255, 250, 251, 0.9);
+    color: var(--home-mauve-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hint-toggle:hover,
+.hint-toggle[aria-expanded="true"] {
+    background-color: var(--home-mauve);
+    color: white;
 }
 
 .hint {
-    position: absolute;
-    font-size: 1.3rem;
-    animation: hideHint 10s forwards;
-    z-index: 5;
+    margin: 0;
+    padding-top: 7px;
+    color: #3F3537;
+    font-size: clamp(0.9rem, 1.02cqw, 1.15rem);
+    line-height: 1.45;
+    /* nach dem Laden ca. 9 s gut lesbar, danach langsam ausblenden */
+    animation: hintFade 13s ease-in forwards;
 }
 
-@keyframes hideHint {
-    0% { opacity: 1; }
-    100% { opacity: 0; }
+@keyframes hintFade {
+    0%, 70% {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
 }
 
-.scene img {
-    position: absolute;
-    height: auto;
-    max-width: 100%;
-    display: block;
+/* über das Info-Symbol geöffnet: bleibt sichtbar, bis es wieder geschlossen wird */
+.hint-box.is-open .hint {
+    animation: none;
+    opacity: 1;
+    visibility: visible;
 }
 
-.clickable {
-    transition: transform 0.3s ease;
+.hint-box.is-closed .hint {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
 }
 
-.clickable:hover {
-    transform: scale(1.1);
-    cursor: pointer;
-}
-
-.shelf {
-    width: 29%;
-    left: 2%;
-    bottom: 32%;
-    z-index: 2;
-}
-
-.plant {
-    width: 8%;
-    top: 7%;
-    left: 32%;
-    z-index: 4;
-}
-
-.pinboard {
-    width: 28%;
-    right: 7%;
-    top: 10%;
-    z-index: 1;
-}
-
-.lebenslauf-note {
-    width: 6%;
-    right: 26%;
-    top: 14%;
-    z-index: 3;
-}
-
-.uni-note {
-    width: 14%;
-    right: 8.5%;
-    top: 28%;
-    z-index: 3;
-}
-
-.screen {
-    width: 24%;
-    left: 43%;
-    bottom: 26.5%;
-    z-index: 2;
-}
-
+/* --- Gegenstände im Zimmer --- */
 .wall {
     position: absolute;
     left: 0;
@@ -219,57 +391,772 @@ footer {
     z-index: 0;
 }
 
-.table {
-    width: 55%;
-    right: 10%;
-    bottom: -20%;
-    z-index: 2;
-}
-
 .carpet {
+    position: absolute;
     width: 33%;
     left: -1%;
     bottom: 17%;
     z-index: 1;
 }
 
+.plant {
+    position: absolute;
+    width: 8%;
+    top: 7%;
+    left: 30%;
+    z-index: 4;
+    /* Pflanze hängt an ihrer Schnur und schwingt sehr leicht */
+    transform-origin: 50% 0;
+    animation: plantSway 14s ease-in-out 3s infinite;
+}
+
+.pinboard-group {
+    position: absolute;
+    width: 28%;
+    right: 7%;
+    top: 10%;
+    aspect-ratio: 1214 / 911;
+    z-index: 3;
+}
+
+.pinboard {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+}
+
+.shelf {
+    width: 29%;
+    left: 2%;
+    bottom: 32%;
+    z-index: 2;
+}
+
+.desk-group {
+    position: absolute;
+    width: 55%;
+    right: 10%;
+    bottom: -20%;
+    aspect-ratio: 1725 / 1278;
+    z-index: 2;
+}
+
+.table {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+}
+
+/* Bildschirm steht auf dem Tisch (Werte relativ zur Tischgrafik) */
+.monitor {
+    position: absolute;
+    left: 14.55%;
+    top: -14.72%;
+    width: 43.64%;
+    z-index: 1;
+}
+
+.screen {
+    width: 100%;
+}
+
+/* --- Interaktive Gegenstände --- */
+.hotspot {
+    position: absolute;
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.35s ease;
+}
+
+.hotspot:hover {
+    text-decoration: none;
+}
+
+.hotspot img {
+    width: 100%;
+    /* dezenter, warmer Schimmer: interaktive Gegenstände heben sich leicht ab */
+    filter: drop-shadow(0 0 0.45cqw rgba(216, 143, 167, 0.55));
+    transition: filter 0.35s ease;
+}
+
+.hotspot:hover img,
+.hotspot:focus-visible img {
+    filter: drop-shadow(0 0.5cqw 0.9cqw rgba(94, 67, 82, 0.35)) drop-shadow(0 0 0.5cqw rgba(216, 143, 167, 0.7));
+}
+
+.hotspot:focus-visible {
+    outline: 3px solid var(--home-mauve-dark);
+    outline-offset: 4px;
+    border-radius: 10px;
+}
+
+/* Beschriftung (Tooltip) über dem Gegenstand */
+.hotspot__label {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    z-index: 10;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background-color: var(--home-mauve-dark);
+    box-shadow: 0 6px 16px rgba(94, 67, 82, 0.25);
+    color: white;
+    font-family: "Kannada MN", serif;
+    font-size: clamp(0.8rem, 0.9cqw, 1rem);
+    font-weight: bold;
+    line-height: 1.3;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(var(--label-x, -50%), 4px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hotspot:hover .hotspot__label,
+.hotspot:focus-visible .hotspot__label,
+.scene.show-labels .hotspot__label {
+    opacity: 1;
+    transform: translate(var(--label-x, -50%), 0);
+}
+
+/* Zettel auf der Pinnwand: bewegen sich leicht an der Klebestelle */
+.hotspot--note {
+    transform-origin: 50% 0;
+}
+
+.lebenslauf-note {
+    left: 10.71%;
+    top: 11.1%;
+    width: 21.43%;
+}
+
+.uni-note {
+    left: 44.64%;
+    top: 49.97%;
+    width: 50%;
+}
+
+.lebenslauf-note:hover,
+.lebenslauf-note:focus-visible {
+    transform: translateY(-3%) rotate(-2deg) scale(1.04);
+}
+
+.uni-note:hover,
+.uni-note:focus-visible {
+    transform: translateY(-3%) rotate(1.2deg) scale(1.03);
+}
+
+/* Regal: hebt sich minimal an */
+.hotspot--shelf {
+    transform-origin: 50% 100%;
+}
+
+.hotspot--shelf:hover,
+.hotspot--shelf:focus-visible {
+    transform: translateY(-1%) scale(1.02);
+}
+
+/* Schreibtischlampe: unsichtbare Schaltfläche über der Lampe in der Tischgrafik */
+.lamp-switch {
+    left: 70%;
+    top: -1%;
+    width: 24.5%;
+    height: 41%;
+    z-index: 3;
+    padding: 0;
+    border: none;
+    border-radius: 40% 40% 18% 18%;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Beschriftung rechtsbündig, damit sie am Rand nicht abgeschnitten wird */
+.lamp-switch .hotspot__label {
+    --label-x: 0;
+    left: auto;
+    right: 0;
+    bottom: calc(100% + 4px);
+}
+
+.lamp-glow {
+    position: absolute;
+    left: 38%;
+    top: -14%;
+    width: 64%;
+    height: 82%;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 16% 11% at 60% 31%, rgba(255, 246, 214, 0.95), rgba(255, 236, 190, 0) 100%),
+        radial-gradient(ellipse 46% 36% at 52% 66%, rgba(255, 212, 135, 0.55), rgba(255, 212, 135, 0) 72%),
+        radial-gradient(ellipse 60% 55% at 52% 45%, rgba(255, 226, 170, 0.22), rgba(255, 226, 170, 0) 75%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+/* weicher Lichtkegel aus dem Lampenschirm */
+.lamp-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(50% 27%, 69% 37%, 88% 74%, 14% 74%);
+    background: linear-gradient(170deg, rgba(255, 236, 180, 0.55) 25%, rgba(255, 228, 160, 0.12) 65%, rgba(255, 228, 160, 0) 80%);
+}
+
+.lamp-switch:hover + .lamp-glow,
+.lamp-switch:focus-visible + .lamp-glow {
+    opacity: 0.35;
+}
+
+.lamp-switch[aria-pressed="true"] + .lamp-glow {
+    opacity: 1;
+}
+
+/* --- Dezente Animationen --- */
+/* Dampf über der Kaffeetasse */
+.steam {
+    position: absolute;
+    left: 64%;
+    top: 19%;
+    width: 7.5%;
+    height: 14%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.steam span {
+    position: absolute;
+    bottom: 0;
+    left: 30%;
+    width: 22%;
+    height: 55%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 70%);
+    opacity: 0;
+    animation: steamRise 5s ease-out infinite;
+}
+
+.steam span:nth-child(2) {
+    left: 52%;
+    animation-delay: 1.7s;
+}
+
+.steam span:nth-child(3) {
+    left: 12%;
+    animation-delay: 3.4s;
+}
+
+@keyframes steamRise {
+    0% {
+        opacity: 0;
+        transform: translateY(10%) scale(0.7, 0.8);
+    }
+
+    25% {
+        opacity: 0.85;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-85%) scale(1.3, 1.1);
+    }
+}
+
+/* blinkender Cursor im Code auf dem Bildschirm */
+.monitor__cursor {
+    position: absolute;
+    left: 17.6%;
+    top: 55.4%;
+    width: 1%;
+    height: 3.8%;
+    border-radius: 1px;
+    background-color: var(--home-mauve-dark);
+    animation: cursorBlink 1.1s steps(1, end) infinite;
+}
+
+@keyframes cursorBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes plantSway {
+    0%, 55%, 100% {
+        transform: rotate(0deg);
+    }
+
+    65% {
+        transform: rotate(1.4deg);
+    }
+
+    76% {
+        transform: rotate(-1deg);
+    }
+
+    86% {
+        transform: rotate(0.5deg);
+    }
+
+    93% {
+        transform: rotate(-0.2deg);
+    }
+}
+
+/* einmaliges Anstupsen nach dem Laden (und beim Öffnen des Hinweises):
+   zeigt, welche Gegenstände interaktiv sind */
+.scene.is-nudging .hotspot img {
+    animation: hotspotNudge 1.6s ease-in-out 1;
+}
+
+.scene.is-nudging .uni-note img {
+    animation-delay: 0.25s;
+}
+
+.scene.is-nudging .shelf img {
+    animation-delay: 0.5s;
+}
+
+.scene.is-nudging .lamp-switch[aria-pressed="false"] + .lamp-glow {
+    animation: lampNudge 1.6s ease-in-out 0.75s 1;
+}
+
+@keyframes hotspotNudge {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    35% {
+        transform: translateY(-2.5%);
+        filter: drop-shadow(0 0 0.9cqw rgba(216, 143, 167, 0.95));
+    }
+
+    60% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes lampNudge {
+    0%, 100% {
+        opacity: 0;
+    }
+
+    40% {
+        opacity: 0.6;
+    }
+}
+
+/* --- Touch-Geräte ohne Hover: Beschriftungen dauerhaft, dafür klein --- */
+@media (hover: none) {
+    .hotspot__label {
+        opacity: 1;
+        transform: translate(var(--label-x, -50%), 0);
+        padding: 3px 10px;
+        font-size: 0.78rem;
+        background-color: rgba(94, 67, 82, 0.92);
+    }
+
+    .lamp-switch .hotspot__label {
+        bottom: calc(100% + 2px);
+    }
+}
+
+/* --- Smartphones, Tablets im Hochformat und flache Fenster: Zimmer im Hochformat --- */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px), (max-height: 520px) {
+    .home {
+        overflow: visible;
+        overflow-x: hidden;
+    }
+
+    .home .container {
+        height: auto;
+        padding-top: 0;
+        overflow: visible;
+        display: block;
+    }
+
+    .scene {
+        width: min(100% - 32px, 540px);
+        aspect-ratio: auto;
+        margin: 0 auto;
+        padding: 100px 0 0;
+    }
+
+    .intro {
+        position: static;
+        width: auto;
+        max-width: 440px;
+        margin: 0 auto;
+    }
+
+    .intro__eyebrow {
+        font-size: 0.8rem;
+    }
+
+    .intro__title {
+        font-size: clamp(2rem, 8vw, 2.8rem);
+    }
+
+    .intro__title::after {
+        width: 36px;
+    }
+
+    .intro__role {
+        font-size: 1.05rem;
+    }
+
+    .intro__text {
+        font-size: 1rem;
+    }
+
+    .hint-box {
+        position: static;
+        width: auto;
+        max-width: 440px;
+        margin: 22px auto 0;
+        justify-content: center;
+    }
+
+    .hint {
+        font-size: 0.95rem;
+    }
+
+    /* Zimmer im Hochformat 1 : 2 */
+    .room {
+        position: relative;
+        inset: auto;
+        aspect-ratio: 100 / 215;
+        margin-top: 28px;
+        overflow: hidden;
+    }
+
+    .pinboard-group {
+        width: 80%;
+        left: 10%;
+        right: auto;
+        top: 2.8%;
+    }
+
+    .plant {
+        width: 18%;
+        left: 72%;
+        top: 37%;
+    }
+
+    .shelf {
+        width: 54%;
+        left: 4%;
+        top: 35.3%;
+        bottom: auto;
+    }
+
+    .carpet {
+        width: 66%;
+        left: 0;
+        top: 57.5%;
+        bottom: auto;
+    }
+
+    .wall {
+        top: 56.5%;
+    }
+
+    .desk-group {
+        width: 96%;
+        left: 2%;
+        right: auto;
+        top: 74.7%;
+        bottom: auto;
+    }
+
+    .hotspot img {
+        filter: drop-shadow(0 0 4px rgba(216, 143, 167, 0.6));
+    }
+}
+
+/* --- Reduzierte Bewegung: dekorative Animationen aus --- */
+@media (prefers-reduced-motion: reduce) {
+    .plant,
+    .steam span,
+    .monitor__cursor,
+    .scene.is-nudging .hotspot img,
+    .scene.is-nudging .lamp-switch[aria-pressed="false"] + .lamp-glow {
+        animation: none;
+    }
+
+    .steam {
+        display: none;
+    }
+
+    /* Hinweis verschwindet ohne Überblendung */
+    .hint {
+        animation-timing-function: steps(1, end);
+    }
+
+    .hotspot,
+    .hotspot img,
+    .hotspot__label,
+    .lamp-glow,
+    .hint-toggle {
+        transition: none;
+    }
+
+    .hotspot:hover,
+    .hotspot:focus-visible {
+        transform: none;
+    }
+}
+
 /* ----- LEBENSLAUF-SEITE ----- */
 .lebenslauf-page {
+    --cv-bg: #F4E4E8;
+    --cv-card: #FFFAFB;
+    --cv-tint: #F8ECEF;
+    --cv-mauve: #7D5A6B;
+    --cv-mauve-dark: #5E4352;
+    --cv-rose: #D88FA7;
+    --cv-muted: #6B5560;
+    --cv-border: rgba(125, 90, 107, 0.14);
+    background-color: var(--cv-bg);
     overflow-x: hidden;
+}
+
+.lebenslauf-page .card {
+    background-color: var(--cv-card);
+    border-color: var(--cv-border);
+    box-shadow: 0 12px 32px rgba(125, 90, 107, 0.10);
+    padding: 28px 32px;
 }
 
 .lebenslauf-page h2 {
     margin-bottom: 20px;
-    font-size: 1.5rem;
+    font-size: 1.6rem;
+    line-height: 1.25;
 }
 
-.header-lebenslauf {
-    text-align: center;
-    padding: 50px 20px 70px;
+/* kleiner rosa Strich unter den Abschnittsüberschriften */
+.lebenslauf-page h2::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 4px;
+    background-color: var(--cv-rose);
 }
 
-.header-lebenslauf h1 {
-    margin-bottom: 8px;
-}
-
-.header-lebenslauf p {
-    font-size: 1.1rem;
-}
-
-.pdf-btn {
-    display: inline-block;
-    margin-top: 40px;
-    padding: 8px 16px;
-    background-color: #7D5A6B;
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 1100;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background-color: var(--cv-mauve-dark);
     color: white;
-    border-radius: 10px;
-    font-size: 0.9rem;
-    text-decoration: none;
-    transition: all 0.3s ease;
 }
 
-.pdf-btn:hover {
+.skip-link:focus {
+    top: 16px;
+    color: white;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.cv {
+    width: min(1100px, 90%);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* Links im Fließtext unterstrichen, damit sie nicht nur über die Farbe erkennbar sind */
+.cv a:not(.btn) {
+    color: var(--cv-mauve);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.cv a:not(.btn):hover {
+    color: var(--cv-mauve-dark);
+    text-decoration-thickness: 2px;
+}
+
+.lebenslauf-page a:focus-visible,
+.lebenslauf-page summary:focus-visible {
+    outline: 3px solid var(--cv-mauve-dark);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 22px;
+    box-sizing: border-box;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    text-decoration: none;
     transform: translateY(-2px);
+}
+
+.lebenslauf-page .btn:focus-visible {
+    border-radius: 999px;
+}
+
+.btn--primary {
+    background-color: var(--cv-mauve);
+    color: white;
+    box-shadow: 0 6px 16px rgba(125, 90, 107, 0.25);
+}
+
+.btn--primary:hover {
+    background-color: var(--cv-mauve-dark);
+    color: white;
+}
+
+.btn--secondary {
+    border-color: var(--cv-mauve);
+    background-color: transparent;
+    color: var(--cv-mauve-dark);
+}
+
+.btn--secondary:hover {
+    background-color: rgba(125, 90, 107, 0.10);
+    color: var(--cv-mauve-dark);
+}
+
+.btn--light {
+    background-color: white;
+    color: var(--cv-mauve-dark);
+}
+
+.btn--light:hover {
+    background-color: var(--cv-tint);
+    color: var(--cv-mauve-dark);
+}
+
+.btn__icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 1. Kopfbereich */
+.cv-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    padding: 24px 0 8px;
+}
+
+.cv-eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background-color: rgba(216, 143, 167, 0.25);
+    color: var(--cv-mauve-dark);
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.cv-hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(2.4rem, 4vw + 1rem, 4rem);
+    line-height: 1.05;
+}
+
+.cv-hero__role {
+    margin-bottom: 20px;
+    color: var(--cv-mauve);
+    font-size: clamp(1.05rem, 0.6vw + 0.9rem, 1.3rem);
+    font-weight: bold;
+}
+
+.cv-hero__intro {
+    max-width: 62ch;
+    font-size: 1.08rem;
+    line-height: 1.7;
+}
+
+.cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.cv-hero__avatar {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 340px);
+    aspect-ratio: 1;
+}
+
+/* organische Rosa-Form und gestrichelter Ring hinter dem Avatar */
+.cv-hero__avatar::before,
+.cv-hero__avatar::after {
+    content: "";
+    position: absolute;
+}
+
+.cv-hero__avatar::before {
+    inset: 4%;
+    border-radius: 58% 42% 55% 45% / 48% 55% 45% 52%;
+    background: linear-gradient(145deg, #EDC6D3, #D9AEBF);
+}
+
+.cv-hero__avatar::after {
+    inset: -3%;
+    border: 2px dashed rgba(125, 90, 107, 0.35);
+    border-radius: 50%;
+}
+
+.cv-hero__avatar img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 2. Skills und Soft Skills */
+.cv .container-split {
+    width: 100%;
+    margin: 0;
 }
 
 .container-split {
@@ -278,63 +1165,6 @@ footer {
     display: flex;
     gap: 24px;
     align-items: stretch;
-}
-
-.card {
-    padding: 25px;
-}
-
-.kontaktdaten,
-.profil {
-    flex: 1;
-}
-
-.card-line {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(63, 53, 55, 0.12);
-}
-
-.card-line:last-child {
-    border-bottom: none;
-}
-
-.label {
-    font-weight: bold;
-    min-width: 120px;
-}
-
-.kontaktdaten address {
-    font-style: normal;
-}
-
-.profil {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.profil img {
-    width: 180px;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 50%;
-    margin-bottom: 20px;
-    display: block;
-}
-
-.profil p {
-    max-width: 420px;
-}
-
-.full-container {
-    width: min(1100px, 90%);
-    margin: 0 auto 40px;
-    padding: 25px;
-    box-sizing: border-box;
 }
 
 .skills-section .skills {
@@ -390,9 +1220,16 @@ footer {
     box-sizing: content-box;
     object-fit: contain;
     border-radius: 18px;
-    background-color: rgba(255, 255, 255, 0.6);
+    background-color: var(--cv-tint);
     box-shadow: 0 4px 12px rgba(125, 90, 107, 0.08);
     display: block;
+}
+
+/* Vollflächige, quadratische Logos (JS) wirken sonst größer als die übrigen */
+.skill .skill__logo--square {
+    width: 40px;
+    height: 40px;
+    padding: 14px;
 }
 
 .skill span {
@@ -404,35 +1241,260 @@ footer {
 
 .skill small {
     margin-top: 2px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     line-height: 1.2;
-    color: #7D5A6B;
+    color: var(--cv-mauve);
     hyphens: manual;
 }
 
 .softskills ul {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     margin: 0;
-    padding-left: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .softskills li {
+    padding: 7px 16px;
+    border: 1px solid var(--cv-border);
+    border-radius: 999px;
+    background-color: var(--cv-tint);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* 3. + 4. Bildungsweg und Berufserfahrung als Timeline */
+.cv-timelines {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.timeline {
+    margin: 0;
+    padding: 0;
     list-style: none;
+}
+
+.timeline__item {
     position: relative;
+    padding: 0 0 28px 34px;
+}
+
+.timeline__item:last-child {
+    padding-bottom: 0;
+}
+
+/* Verbindungslinie zum nächsten Punkt */
+.timeline__item::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 10px;
+    bottom: -10px;
+    width: 2px;
+    background-color: rgba(125, 90, 107, 0.25);
+}
+
+.timeline__item:last-child::before {
+    display: none;
+}
+
+/* Punkt */
+.timeline__item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    box-sizing: border-box;
+    border: 3px solid var(--cv-mauve);
+    border-radius: 50%;
+    background-color: var(--cv-card);
+}
+
+.timeline__item--current::after {
+    background-color: var(--cv-rose);
+    box-shadow: 0 0 0 4px rgba(216, 143, 167, 0.3);
+}
+
+.timeline__date {
+    color: var(--cv-mauve);
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 0.02em;
+}
+
+.timeline__title {
+    margin: 2px 0;
+    font-size: 1.15rem;
+    line-height: 1.35;
+}
+
+.timeline__place {
+    color: var(--cv-muted);
+}
+
+.timeline__text,
+.timeline__points {
+    margin-top: 8px;
+}
+
+.timeline__points {
+    margin-bottom: 0;
     padding-left: 20px;
 }
 
-.softskills li::before {
-    content: "•";
-    position: absolute;
-    left: 0;
-    color: #7D5A6B;
+.timeline__points li + li {
+    margin-top: 4px;
 }
 
-/* Skills-Bereich: Karten untereinander, sobald es nebeneinander zu eng wird */
+.timeline__points li::marker {
+    color: var(--cv-mauve);
+}
+
+/* aufklappbarer Bereich "Mehr erfahren" */
+.more {
+    margin-top: 14px;
+    border: 1px solid var(--cv-border);
+    border-radius: 16px;
+    background-color: var(--cv-tint);
+}
+
+.more summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 16px;
+    color: var(--cv-mauve-dark);
+    font-weight: bold;
+    list-style: none;
+    cursor: pointer;
+}
+
+.more summary::-webkit-details-marker {
+    display: none;
+}
+
+.more summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.more[open] summary::after {
+    transform: translateY(2px) rotate(-135deg);
+}
+
+.more summary:hover {
+    background-color: rgba(216, 143, 167, 0.18);
+}
+
+.more__content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 16px 16px;
+}
+
+/* 5. + 6. Projekte und Kontakt */
+.cv-closing {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 24px;
+}
+
+.cv-projects {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 32px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #7D5A6B, #8E6578);
+    box-shadow: 0 12px 32px rgba(125, 90, 107, 0.22);
+    color: white;
+}
+
+/* dezenter Kreis als Deko */
+.cv-projects::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: -80px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+}
+
+.cv-projects h2::after {
+    background-color: #F3C6D5;
+}
+
+.cv-projects p {
+    max-width: 52ch;
+    margin-bottom: 24px;
+}
+
+.cv-projects .btn {
+    position: relative;
+    z-index: 1;
+}
+
+.lebenslauf-page .cv-projects .btn:focus-visible {
+    outline-color: white;
+}
+
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    min-width: 0;
+}
+
+.contact-list a {
+    overflow-wrap: anywhere;
+}
+
+.contact-list__icon {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background-color: var(--cv-tint);
+    fill: none;
+    stroke: var(--cv-mauve);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Lebenslauf: Breakpoints */
 @media (max-width: 1200px) {
+    /* Skills-Karten untereinander, sobald es nebeneinander zu eng wird */
     .skills-section {
         flex-direction: column;
     }
@@ -441,10 +1503,12 @@ footer {
     .skills-section .softskills {
         flex: none;
     }
+}
 
-    .softskills ul {
-        grid-template-columns: repeat(2, max-content);
-        gap: 8px 48px;
+@media (max-width: 900px) {
+    .cv-timelines,
+    .cv-closing {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -455,15 +1519,36 @@ footer {
     }
 }
 
-@media (max-width: 640px) {
-    .softskills ul {
+@media (max-width: 700px) {
+    .cv {
+        gap: 24px;
+    }
+
+    /* Platz für den Menü-Button oben rechts */
+    .cv-hero {
         grid-template-columns: 1fr;
+        gap: 24px;
+        padding-top: 88px;
+    }
+
+    .cv-hero__avatar {
+        order: -1;
+        width: min(60%, 220px);
     }
 }
 
 @media (max-width: 560px) {
-    .skills-section .card {
+    .cv {
+        width: calc(100% - 32px);
+    }
+
+    .lebenslauf-page .card,
+    .cv-projects {
         padding: 22px 18px;
+    }
+
+    .lebenslauf-page h2 {
+        font-size: 1.4rem;
     }
 
     .skill-list,
@@ -478,23 +1563,40 @@ footer {
         padding: 9px;
     }
 
+    .skill .skill__logo--square {
+        width: 36px;
+        height: 36px;
+        padding: 12px;
+    }
+
     .skill span {
-        font-size: 0.8rem;
+        font-size: 0.85rem;
     }
 
     .skill small {
-        font-size: 0.68rem;
+        font-size: 0.72rem;
+    }
+
+    .cv-actions .btn {
+        width: 100%;
+    }
+
+    .timeline__item {
+        padding-left: 28px;
     }
 }
 
 @media (max-width: 360px) {
-    .skills-section .card {
-        padding: 20px 16px;
+    .lebenslauf-page .card,
+    .cv-projects {
+        padding: 20px 14px;
     }
 
+    /* 3 Spalten, damit lange Beschriftungen wie "JavaScript" nicht aneinanderstoßen */
     .skill-list,
     .skill-list--short {
-        gap: 12px 6px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px 6px;
     }
 
     .skill img {
@@ -504,8 +1606,25 @@ footer {
         border-radius: 14px;
     }
 
+    .skill .skill__logo--square {
+        width: 30px;
+        height: 30px;
+        padding: 11px;
+    }
+
     .skill span {
-        font-size: 0.72rem;
+        font-size: 0.78rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .more summary::after {
+        transition: none;
+    }
+
+    .btn:hover {
+        transform: none;
     }
 }
 
@@ -792,14 +1911,5 @@ audio {
     .story-image img,
     .module img {
         max-width: 100%;
-    }
-
-    .card-line {
-        flex-direction: column;
-        gap: 6px;
-    }
-
-    .label {
-        min-width: unset;
     }
 }

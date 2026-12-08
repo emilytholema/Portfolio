@@ -4,197 +4,196 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emily Tholema – Portfolio</title>
+    <title>Lebenslauf – Emily Tholema</title>
+    <meta name="description" content="Lebenslauf von Emily Tholema, Informatikstudentin mit Schwerpunkt Webentwicklung und Design.">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
 <body class="lebenslauf-page">
-    <!-- Menü Dropdown -->
-    <div class="menu-container">
-        <button class="menu-button" id="menuButton" aria-label="Menü öffnen">
-            ☰
-        </button>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
-        <div class="menu-dropdown" id="menuDropdown">
-            <a href="./index.html">Startseite</a>
-            <a href="./uni.html">Meine Hochschule</a>
-            <a href="./persoenlich.html">Persönliches</a>
-            
-        </div>
-    </div>
+    <!-- Navigation: Desktop sichtbar, Smartphone als Menü -->
+    <nav class="menu-container" aria-label="Hauptnavigation">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menuDropdown">☰</button>
 
-    <!-- Header -->
-    <header class="header-lebenslauf">
-        <h1>Lebenslauf</h1>
-        <p>Emily Tholema</p>
-        
-        <a href="./images/Lebenslauf.pdf" download class="pdf-btn">
-    ⬇ Lebenslauf als PDF
-</a>
-    </header>
+        <ul class="menu-dropdown" id="menuDropdown">
+            <li><a href="./index.html">Startseite</a></li>
+            <li><a href="./lebenslauf.html" aria-current="page">Lebenslauf</a></li>
+            <li><a href="./uni.html">Meine Hochschule</a></li>
+            <li><a href="./persoenlich.html">Persönliches</a></li>
+        </ul>
+    </nav>
 
-    <section class="container-split">
-        <!-- Kontaktdaten -->
-        <div class="card kontaktdaten">
-            <h2>Kontaktdaten</h2>
-
-            <div class="card-line">
-                <p class="label">Name:</p>
-                <p>Emily Tholema</p>
-            </div>
-
-            <div class="card-line">
-                <p class="label">Geburtstag:</p>
-                <p>11.01.2002</p>
-            </div>
-
-            <div class="card-line">
-                <p class="label">Geburtsort:</p>
-                <p>Holzminden</p>
-            </div>
-
-            <div class="card-line">
-                <p class="label">E-Mail:</p>
-                <a href="mailto:emily.tholema@gmail.com">emily.tholema@gmail.com</a>
-            </div>
-
-            <div class="card-line">
-                <p class="label">Tel.:</p>
-                <p>0173 8267071</p>
-            </div>
-
-            <div class="card-line">
-                <p class="label">Adresse:</p>
-                <address>Hannover</address>
-            </div>
-        </div>
-
-        <!-- Profilbild -->
-        <div class="card profil">
-            <img src="./images/Emily.png" alt="Illustration von Emily Tholema">
-            <p>
-                Hi, ich bin Emily Tholema und studiere Informatik im 4. Semester an der Hochschule Hannover.
-                Ich interessiere mich besonders für Webentwicklung und Webdesign, da ich hier kreatives Gestalten 
-                mit logischem Denken verbinden kann.
-            </p>
-        </div>
-    </section>
-
-    <!-- Bildung -->
-    <section class="full-container">
-        <h2>Bildung</h2>
-        <div class="card-line">
-            <p class="label">September 2024</p>
-            <p>Informatik Studium (akt. 4. Semester)</p>
-        </div>
-        <div class="card-line">
-            <p class="label">Juni 2021</p>
-            <p>Abitur (Johannes-Kepler-Gymnasium, Garbsen)</p>
-        </div>
-
-    </section>
-
-    <!-- Berufserfahrung -->
-    <section class="full-container">
-        <h2>Relevante Berufserfahrung</h2>
-        <div class="card-line">
-            <p class="label">April 2025 - heute</p>
-            <p>Mentorin des <a href="#INFla">INFluencers-Projekts</a></p>
-        </div>
-        <div class="card-line">
-            <p class="label">August 2023 - August 2024</p>
-            <p>Ausbildung zur Industriekauffrau (Abbruch nach einem Jahr)</p>
-        </div>
-    </section>
-
-    <!-- Skills -->
-    <section class="container-split skills-section">
-        <div class="card skills">
-            <h2>Skills</h2>
-
-            <!-- Logos haben alt="", weil die Bezeichnung direkt darunter als Text steht -->
-            <div class="skill-groups">
-                <div class="skill-group">
-                    <h3>Webentwicklung</h3>
-                    <ul class="skill-list">
-                        <li class="skill"><img src="./images/html.png" alt=""><span>HTML</span></li>
-                        <li class="skill"><img src="./images/css.png" alt=""><span>CSS</span></li>
-                        <li class="skill"><img src="./images/js.png" alt=""><span>JavaScript</span></li>
-                        <li class="skill"><img src="./images/wordpress.svg" alt=""><span>WordPress</span><small>Grund&shy;kenntnisse</small></li>
-                    </ul>
-                </div>
-
-                <div class="skill-group">
-                    <h3>Design &amp; Usability</h3>
-                    <ul class="skill-list skill-list--short">
-                        <li class="skill"><img src="./images/Figma.png" alt=""><span>Figma</span></li>
-                        <li class="skill"><img src="./images/ux-ui.svg" alt=""><span>UX/UI-Design</span><small>Grund&shy;kenntnisse</small></li>
-                    </ul>
-                </div>
-
-                <div class="skill-group">
-                    <h3>Programmiersprachen &amp; Entwicklertools</h3>
-                    <ul class="skill-list">
-                        <li class="skill"><img src="./images/java.png" alt=""><span>Java</span></li>
-                        <li class="skill"><img src="./images/c.png" alt=""><span>C</span></li>
-                        <li class="skill"><img src="./images/git.svg" alt=""><span>Git</span></li>
-                        <li class="skill"><img src="./images/github.svg" alt=""><span>GitHub</span></li>
-                    </ul>
-                </div>
-
-                <div class="skill-group">
-                    <h3>KI-Tools</h3>
-                    <ul class="skill-list skill-list--short">
-                        <li class="skill"><img src="./images/chatgpt.svg" alt=""><span>ChatGPT</span></li>
-                        <li class="skill"><img src="./images/claude.svg" alt=""><span>Claude</span></li>
-                    </ul>
+    <main id="inhalt" class="cv">
+        <!-- 1. Kopfbereich -->
+        <header class="cv-hero">
+            <div class="cv-hero__text">
+                <p class="cv-eyebrow">Lebenslauf</p>
+                <h1>Emily Tholema</h1>
+                <p class="cv-hero__role">Informatikstudentin · Webentwicklung &amp; Design</p>
+                <p class="cv-hero__intro">
+                    Hi, ich bin Emily und studiere derzeit Angewandte Informatik an der Hochschule Hannover.
+                    Besonders interessiere ich mich für Webentwicklung und Webdesign, da ich hier kreatives Gestalten
+                    mit logischem Denken verbinden kann. Im März 2027 wechsle ich in den Studiengang
+                    Mediendesign-Informatik, um meine technischen Kenntnisse stärker mit gestalterischen Fähigkeiten
+                    zu verbinden.
+                </p>
+                <div class="cv-actions">
+                    <a href="./images/Lebenslauf.pdf" download class="btn btn--primary">
+                        <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" /></svg>
+                        Lebenslauf als PDF
+                    </a>
+                    <a href="./projekte.html" class="btn btn--secondary">Meine Projekte</a>
                 </div>
             </div>
+
+            <div class="cv-hero__avatar">
+                <img src="./images/Emily.png" alt="Illustration von Emily Tholema" width="1503" height="1506">
+            </div>
+        </header>
+
+        <!-- 2. Skills und Soft Skills -->
+        <section class="container-split skills-section" aria-label="Skills und Soft Skills">
+            <div class="card skills">
+                <h2>Skills</h2>
+
+                <!-- Logos haben alt="", weil die Bezeichnung direkt darunter als Text steht -->
+                <div class="skill-groups">
+                    <div class="skill-group">
+                        <h3>Webentwicklung</h3>
+                        <ul class="skill-list">
+                            <li class="skill"><img src="./images/html.png" alt=""><span>HTML</span></li>
+                            <li class="skill"><img src="./images/css.png" alt=""><span>CSS</span></li>
+                            <li class="skill"><img class="skill__logo--square" src="./images/javascript.svg" alt=""><span>JavaScript</span></li>
+                            <li class="skill"><img src="./images/wordpress.svg" alt=""><span>WordPress</span><small>Grund&shy;kenntnisse</small></li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-group">
+                        <h3>Design &amp; Usability</h3>
+                        <ul class="skill-list skill-list--short">
+                            <li class="skill"><img src="./images/Figma.png" alt=""><span>Figma</span></li>
+                            <li class="skill"><img src="./images/ux-ui.svg" alt=""><span>UX/UI-Design</span><small>Grund&shy;kenntnisse</small></li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-group">
+                        <h3>Programmiersprachen &amp; Entwicklertools</h3>
+                        <ul class="skill-list">
+                            <li class="skill"><img src="./images/java.svg" alt=""><span>Java</span></li>
+                            <li class="skill"><img src="./images/c.png" alt=""><span>C</span></li>
+                            <li class="skill"><img src="./images/git.svg" alt=""><span>Git</span></li>
+                            <li class="skill"><img src="./images/github.svg" alt=""><span>GitHub</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-group">
+                        <h3>KI-Tools</h3>
+                        <ul class="skill-list skill-list--short">
+                            <li class="skill"><img src="./images/chatgpt.svg" alt=""><span>ChatGPT</span></li>
+                            <li class="skill"><img src="./images/claude.svg" alt=""><span>Claude</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card softskills">
+                <h2>Soft Skills</h2>
+                <ul>
+                    <li>Kommunikationsfähigkeit</li>
+                    <li>Zuverlässigkeit</li>
+                    <li>Teamfähigkeit</li>
+                    <li>Selbstständiges Arbeiten</li>
+                    <li>Lernbereitschaft</li>
+                    <li>Sorgfältige Arbeitsweise</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. + 4. Bildungsweg und Berufserfahrung -->
+        <div class="cv-timelines">
+            <section class="card cv-section" aria-labelledby="bildung-titel">
+                <h2 id="bildung-titel">Bildungsweg</h2>
+                <ol class="timeline">
+                    <li class="timeline__item timeline__item--current">
+                        <p class="timeline__date"><time datetime="2024-09">September 2024</time> – heute</p>
+                        <h3 class="timeline__title">Angewandte Informatik (B.Sc.) – 5.&nbsp;Semester</h3>
+                        <p class="timeline__place">Hochschule Hannover</p>
+                        <ul class="timeline__points">
+                            <li>Interessen und Schwerpunkte: Webentwicklung, Usability und Bildbearbeitung</li>
+                            <li>Geplanter Studiengangwechsel zu Mediendesign-Informatik im März 2027</li>
+                        </ul>
+                    </li>
+                    <li class="timeline__item">
+                        <p class="timeline__date"><time datetime="2021-06">Juni 2021</time></p>
+                        <h3 class="timeline__title">Abitur</h3>
+                        <p class="timeline__place">Johannes-Kepler-Gymnasium, Garbsen</p>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="card cv-section" aria-labelledby="beruf-titel">
+                <h2 id="beruf-titel">Berufserfahrung</h2>
+                <ol class="timeline">
+                    <li class="timeline__item">
+                        <p class="timeline__date"><time datetime="2025-04">April 2025</time> – <time datetime="2026-08">August 2026</time></p>
+                        <h3 class="timeline__title">Mentorin</h3>
+                        <p class="timeline__place">INFluencers (Hochschule Hannover)</p>
+                        <p class="timeline__text">Entwicklung und Durchführung von Informatik-Workshops für Schülerinnen mit Fokus auf kreative und praxisnahe Programmierung.</p>
+
+                        <details class="more">
+                            <summary>Mehr erfahren<span class="visually-hidden"> über meine Tätigkeit bei INFluencers</span></summary>
+                            <div class="more__content">
+                                <p>Von April 2025 bis August 2026 war ich als Mentorin im INFluencers-Projekt meiner Hochschule tätig. Gemeinsam mit einer weiteren Studentin entwickelte und leitete ich Informatik-Workshops für Mädchen. Ziel war es, junge Teilnehmerinnen für MINT-Themen zu begeistern und Hemmschwellen abzubauen.</p>
+                                <p>In den Workshops entwickelten jüngere Teilnehmerinnen eigene Spiele mit Scratch und sammelten mit dem mBot2 erste Erfahrungen im Bereich Robotik. Für ältere Teilnehmerinnen boten wir Workshops mit Python und Greenfoot an.</p>
+                                <p>Während meiner Tätigkeit habe ich insbesondere gelernt, komplexe Inhalte verständlich zu erklären, geduldig zu arbeiten und auf unterschiedliche Lernniveaus einzugehen. Besonders schön fand ich es, wenn die Teilnehmerinnen am Ende eines Workshops eigene Ideen umsetzen konnten und sichtbare Fortschritte gemacht hatten.</p>
+                                <p><a href="https://f4.hs-hannover.de/ueber-uns/initiativen/influencers-mentorinnenprogramm">Link zum INFluencers-Programm</a></p>
+                            </div>
+                        </details>
+                    </li>
+                    <li class="timeline__item">
+                        <p class="timeline__date"><time datetime="2023-08">August 2023</time> – <time datetime="2024-08">August 2024</time></p>
+                        <h3 class="timeline__title">Ausbildung zur Industriekauffrau</h3>
+                        <p class="timeline__place">LPKF Laser &amp; Electronics SE</p>
+                        <p class="timeline__text">Beendet zugunsten eines Informatikstudiums.</p>
+                    </li>
+                    <li class="timeline__item">
+                        <p class="timeline__date"><time datetime="2021-08">August 2021</time> – <time datetime="2022-08">August 2022</time></p>
+                        <h3 class="timeline__title">Ausbildung zur Kauffrau für Büromanagement (ohne Abschluss)</h3>
+                        <p class="timeline__place">Leibniz Universität Hannover</p>
+                    </li>
+                </ol>
+            </section>
         </div>
 
-        <div class="card softskills">
-            <h2>Soft Skills</h2>
-            <ul>
-                <li>Kommunikationsfähigkeit</li>
-                <li>Verantwortungsbewusstsein</li>
-                <li>Zuverlässigkeit</li>
-                <li>Teamfähigkeit</li>
-                <li>Selbstständiges Arbeiten</li>
-                <li>Lernbereitschaft</li>
-                <li>Geduld</li>
-                <li>Sorgfältige Arbeitsweise</li>
-            </ul>
+        <!-- 5. + 6. Projekte und Kontakt -->
+        <div class="cv-closing">
+            <section class="cv-projects" aria-labelledby="projekte-titel">
+                <h2 id="projekte-titel">Meine Projekte</h2>
+                <p>Neben meinem Studium beschäftige ich mich auch privat mit Webentwicklung und der Umsetzung eigener Projekte. Einen Einblick in meine bisherigen Arbeiten finden Sie in meiner Projektübersicht.</p>
+                <a href="./projekte.html" class="btn btn--light">Projekte ansehen</a>
+            </section>
+
+            <section class="card cv-contact" aria-labelledby="kontakt-titel">
+                <h2 id="kontakt-titel">Kontakt</h2>
+                <ul class="contact-list">
+                    <li>
+                        <svg class="contact-list__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                        <a href="mailto:emily.tholema@gmail.com"><span class="visually-hidden">E-Mail: </span>emily.tholema@gmail.com</a>
+                    </li>
+                    <li>
+                        <svg class="contact-list__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+                        <span><span class="visually-hidden">Wohnort: </span>Hannover</span>
+                    </li>
+                    <li>
+                        <svg class="contact-list__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></svg>
+                        <a href="https://github.com/emilytholema"><span class="visually-hidden">GitHub: </span>github.com/emilytholema</a>
+                    </li>
+                </ul>
+            </section>
         </div>
-    </section>
-
-    <!-- Details -->
-    <section class="full-container">
-        <h2>Details</h2>
-        <h3 id="INFla">INFluencers:</h3>
-        <p>Ich arbeite seit April 2025 für das INFluencers-Projekt meiner Hochschule. <br>
-
-            Dort gebe ich gemeinsam mit einer weiteren Studentin Informatik-Workshops für Mädchen im Alter von 8 bis 15
-            Jahren.
-            Ziel ist es, junge Teilnehmerinnen für MINT-Themen zu begeistern und Hemmschwellen abzubauen. <br><br>
-
-            Für jüngere Gruppen bieten wir Workshops mit Scratch an, bei denen die Kinder eigene Spiele entwickeln.
-            Außerdem arbeiten sie mit dem mBot2, um erste Einblicke in Robotik zu bekommen. <br>
-
-            Für ältere Teilnehmerinnen bieten wir Workshops in Python sowie mit Greenfoot an. <br><br>
-
-            Während meiner Zeit bei INFluencers habe ich insbesondere gelernt, komplexe Inhalte verständlich zu
-            erklären, geduldig zu arbeiten
-            und auf unterschiedliche Lernniveaus einzugehen.
-
-            Besonders schön und inspirierend fand ich an der Arbeit, wenn Teilnehmerinnen, am Ende eines Workshops,
-            eigene Ideen umsetzen konnten und sichtbare Fortschritte gemacht haben.</p>
-        <br>
-        <p>
-            <a href="https://f4.hs-hannover.de/ueber-uns/initiativen/influencers-mentorinnenprogramm">Link zum
-                INFluencers-Programm</a>
-        </p>
-    </section>
+    </main>
 
     <footer>
         <p><b>Emily Tholema</b></p>

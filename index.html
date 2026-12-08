@@ -5,49 +5,97 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Emily Tholema – Portfolio</title>
+    <meta name="description" content="Digitales Arbeitszimmer von Emily Tholema, Informatikstudentin mit Fokus auf Webentwicklung und Design.">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
 <body class="home">
-    <!-- Menü Dropdown -->
-    <div class="menu-container">
-        <button class="menu-button" id="menuButton"> ☰ </button>
+    <!-- Navigation: Desktop sichtbar, Smartphone als Menü -->
+    <nav class="menu-container" aria-label="Hauptnavigation">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menuDropdown">☰</button>
 
-        <div class="menu-dropdown" id="menuDropdown">
-            <a href="./lebenslauf.html">Lebenslauf</a>
-            <a href="./uni.html">Meine Hochschule</a>
-            <a href="./persoenlich.html">Persönliches</a>
+        <ul class="menu-dropdown" id="menuDropdown">
+            <li><a href="./index.html" aria-current="page">Startseite</a></li>
+            <li><a href="./lebenslauf.html">Lebenslauf</a></li>
+            <li><a href="./uni.html">Meine Hochschule</a></li>
+            <li><a href="./persoenlich.html">Persönliches</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- Die Szene: auf großen Bildschirmen ein Zimmer im Querformat,
+             auf Smartphones und Tablets im Hochformat untereinander angeordnet -->
+        <div class="scene" id="scene">
+
+            <!-- Persönliche Begrüßung an der freien Wand -->
+            <header class="intro">
+                <p class="intro__eyebrow">Willkommen in meinem digitalen Arbeitszimmer</p>
+                <h1 class="intro__title">Hi, ich bin Emily!</h1>
+                <p class="intro__role">Informatikstudentin · <span>Webentwicklung &amp; Design</span></p>
+                <p class="intro__text">Entdecken Sie mein Portfolio und lernen Sie mich, meine Fähigkeiten und meine Interessen kennen.</p>
+            </header>
+
+            <!-- Hinweis: verblasst nach dem Laden, über das Info-Symbol wieder einblendbar -->
+            <div class="hint-box">
+                <button class="hint-toggle" id="hintToggle" type="button" aria-label="Hinweis zu interaktiven Gegenständen" aria-expanded="true" aria-controls="hint">
+                    <span aria-hidden="true">i</span>
+                </button>
+                <p class="hint" id="hint">Hier gibt es einiges zu entdecken. Probieren Sie aus, welche Gegenstände interaktiv sind!</p>
+            </div>
+
+            <!-- Das Zimmer (alle Positionen in Prozent der Raumgröße) -->
+            <div class="room">
+                <div class="wall" aria-hidden="true"></div>
+                <img src="./images/carpet.png" class="carpet" alt="">
+
+                <img src="./images/plant.png" class="plant" alt="">
+
+                <!-- Pinnwand mit Lebenslauf und Hochschulfoto -->
+                <div class="pinboard-group">
+                    <img src="./images/pinboard.png" class="pinboard" alt="">
+
+                    <a href="./lebenslauf.html" class="hotspot hotspot--note lebenslauf-note">
+                        <img src="./images/Lebenslauf_bild.png" alt="">
+                        <span class="hotspot__label">Mein Lebenslauf</span>
+                    </a>
+
+                    <a href="./uni.html" class="hotspot hotspot--note uni-note">
+                        <img src="./images/uni-note.png" alt="">
+                        <span class="hotspot__label">Meine Hochschule</span>
+                    </a>
+                </div>
+
+                <!-- Bücherregal mit Hobbys -->
+                <a href="./persoenlich.html" class="hotspot hotspot--shelf shelf">
+                    <img src="./images/shelf.png" alt="">
+                    <span class="hotspot__label">Persönliches</span>
+                </a>
+
+                <!-- Schreibtisch mit Bildschirm, Kaffeetasse und Lampe -->
+                <div class="desk-group">
+                    <img src="./images/table.png" class="table" alt="">
+
+                    <!-- Dampf über der Kaffeetasse -->
+                    <div class="steam" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+
+                    <div class="monitor">
+                        <img src="./images/screen.png" class="screen" alt="">
+                        <span class="monitor__cursor" aria-hidden="true"></span>
+                    </div>
+
+                    <button class="hotspot lamp-switch" id="lampSwitch" type="button" aria-pressed="false">
+                        <span class="hotspot__label">Lampe <span class="lamp-switch__state" aria-hidden="true">einschalten</span></span>
+                    </button>
+
+                    <!-- Lichtschein der Lampe (nur sichtbar, wenn sie eingeschaltet ist) -->
+                    <div class="lamp-glow" aria-hidden="true"></div>
+                </div>
+            </div>
         </div>
-    </div>
-
-    <!-- responsive Layout - Website passt sich automatisch an jedes Gerät an. -->
-    <div class="container"> 
-        <!-- absolute Positionierung - platziert ein Element ganz genau an eine Stelle -->
-        <div class="scene">
-            <h3 class="hint">Einige Elemente dieser Seite sind interaktiv. <br> Entdecken Sie sie gerne. </h3>
-            <div class="wall"></div>
-            <!-- Bilder -->
-            <img src="./images/carpet.png" class="carpet">
-            <img src="./images/table.png" class="table" alt="Schreibtisch">
-            <a href="./persoenlich.html">
-                <img src="./images/shelf.png" class="shelf clickable" alt="Hobby-Regal">
-            </a>
-
-            <img src="./images/plant.png" class="plant" alt="Pflanze">
-            <img src="./images/pinboard.png" class="pinboard" alt="Pinnwand">
-
-            <a href="./lebenslauf.html">
-                <img src="./images/Lebenslauf_bild.png" class="lebenslauf-note clickable" alt="Lebenslauf">
-            </a>
-
-            <a href="./uni.html">
-                <img src="./images/uni-note.png" class="uni-note clickable" alt="Uni-Bild">
-            </a>
-
-            <img src="./images/screen.png" class="screen" alt="Bildschirm">
-        </div>
-    </div>
+    </main>
 </body>
 
 </html>
